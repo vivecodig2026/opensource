@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portarretratos · VibeCoding Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#272c26;font:15px "DM Sans",system-ui,sans-serif}header,main{max-width:1320px;margin:auto;padding:20px 5vw}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #d4d1c7;font-weight:700}.logo{border:3px double #395c47;color:#395c47;padding:3px 7px}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:normal}h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.05em;line-height:1;margin:24px 0 8px}h2{font-size:25px;margin:0 0 13px}.top,.row,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;margin-bottom:22px}.top p{color:#565f54}.grid{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:20px}.card,.studio{border:1px solid #d7d7ca;border-radius:16px;background:#fffdfa;padding:19px;margin-bottom:14px}.studio{background:#e5e8de;align-self:start}.row>*{flex:1;min-width:0}label{display:block;font-size:13px;font-weight:600;margin:8px 0}select,input,button,.add{font:inherit;border-radius:8px}select,input[type=number]{width:100%;padding:8px;border:1px solid #bfc4b9;background:white;color:#243327;margin-top:5px}input[type=range]{width:100%;accent-color:#345943}button,.add{border:1px solid #aeb6a8;background:#fffdfa;color:#273b2d;padding:9px 14px;cursor:pointer}.primary,.add{background:#315a43;color:white;border-color:#315a43;font-weight:600}.add{display:inline-block;margin:0}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ab763e}.stage{padding:20px 0;display:grid;justify-items:center;gap:16px}.paper{position:relative;background:white;box-shadow:0 4px 18px #36473526;width:min(100%,460px);overflow:hidden}.frame{position:absolute;overflow:hidden;background:white}.guide{outline:1px dashed #938c7d;outline-offset:-1px}.frame img{width:100%;height:100%;display:block}.selected{box-shadow:inset 0 0 0 2px #326948}.empty{position:absolute;inset:13%;border:1px dashed #b8bfb4;display:grid;place-content:center;text-align:center;color:#697567;padding:18px}.empty strong{font:26px Georgia,serif;color:#425648}.empty p{max-width:230px;line-height:1.5}.chips{display:flex;gap:8px;overflow:auto;padding:4px 2px}.chip{padding:4px;background:white;width:68px;flex:none}.chip img{width:100%;height:52px;object-fit:cover;display:block}.chip[aria-pressed=true]{outline:2px solid #315a43}.small,small{font-size:12px;color:#536052}.error{color:#8e3428;font-weight:600}.actions{margin-top:10px}#printPages{display:none}[hidden]{display:none!important}@media(max-width:780px){.grid{grid-template-columns:1fr}.top{gap:2px}main{padding:10px 4vw}.stage{padding:12px 0}}
+@media print{html,body{padding:0!important;margin:0!important;background:white}header,main{display:none!important}#printPages{display:block}.paper{width:var(--pw);height:var(--ph);margin:0;box-shadow:none;break-inside:avoid;break-after:page}.paper:last-child{break-after:auto}.guide{outline:0;border:0}.guide:after{content:"";position:absolute;inset:0;border:.12mm dashed #888;pointer-events:none}.selected{box-shadow:none}}
+</style><style id="pageCss"></style>
+<header><span class="logo" aria-hidden="true">▣</span> VibeCoding Lab</header>
+<main><div class="top"><div><h1>Portarretratos</h1><p>Ajusta cada foto a su marco y descarga una hoja de Word lista para imprimir.</p></div><div class="actions"><button id="add">＋ Añadir fotos</button><button id="word" class="primary" disabled>Descargar Word (.docx)</button><button id="print" disabled>Imprimir / PDF</button></div></div>
+<input id="files" type="file" accept="image/*" multiple hidden><p id="msg" role="status"></p>
+<div class="grid"><aside><section class="card"><h2>Papel de impresión</h2><div class="row"><label>Formato<select id="paper"><option value="215.9,279.4">Carta</option><option value="210,297">A4</option><option value="297,420">A3</option><option value="279.4,431.8">Tabloide</option><option value="330.2,482.6">Super B (13 × 19 in)</option><option value="custom">Papel personalizado</option><option value="215.9,330.2">Oficio (33 cm)</option><option value="215.9,355.6">Legal (35,56 cm)</option></select></label><label>Orientación<select id="orient"><option>Vertical</option><option>Horizontal</option></select></label></div><div class="row" id="customPaper" hidden><label>Lado 1 (mm)<input id="pw" type="number" min="10" max="558.8" step="any" value="400"></label><label>Lado 2 (mm)<input id="ph" type="number" min="10" max="558.8" step="any" value="500"></label></div><div class="row"><label>Margen (mm)<input id="margin" type="number" min="0" max="50" value="5"></label><label>Separación (mm)<input id="gap" type="number" min="0" max="30" value="3"></label></div><label><input id="guides" type="checkbox" checked> Guías de corte</label></section>
+<section class="card"><h2>Mis fotos</h2><div id="strip" class="chips"></div><p id="none" class="small">Añade una o varias fotos desde tu dispositivo.</p><div id="editor" hidden><p id="name"></p><label>Tamaño del portarretrato<select id="preset"><optgroup label="Colombia · medidas comerciales (cm)"><option value="100,150">10 × 15 cm</option><option value="130,180">13 × 18 cm</option><option value="150,200">15 × 20 cm</option><option value="200,250">20 × 25 cm</option><option value="210,300">21 × 30 cm</option></optgroup><optgroup label="Fotografía y marcos métricos (cm)"><option value="90,130">9 × 13 cm</option><option value="120,180">12 × 18 cm</option><option value="150,210">15 × 21 cm</option><option value="180,240">18 × 24 cm</option><option value="200,300">20 × 30 cm</option><option value="240,300">24 × 30 cm</option><option value="240,320">24 × 32 cm</option><option value="250,350">25 × 35 cm</option><option value="280,350">28 × 35 cm</option><option value="300,400">30 × 40 cm</option><option value="300,450">30 × 45 cm</option><option value="350,450">35 × 45 cm</option><option value="400,500">40 × 50 cm</option></optgroup><optgroup label="Marcos en pulgadas (pulg)"><option value="88.9,127">3,5 × 5 pulg</option><option value="101.6,152.4">4 × 6 pulg</option><option value="101.6,177.8">4 × 7 pulg</option><option value="101.6,304.8">4 × 12 pulg</option><option value="127,177.8">5 × 7 pulg</option><option value="203.2,254">8 × 10 pulg</option><option value="203.2,304.8">8 × 12 pulg</option><option value="215.9,279.4">8,5 × 11 pulg</option><option value="228.6,304.8">9 × 12 pulg</option><option value="254,330.2">10 × 13 pulg</option><option value="254,508">10 × 20 pulg</option><option value="279.4,355.6">11 × 14 pulg</option><option value="279.4,431.8">11 × 17 pulg</option><option value="304.8,406.4">12 × 16 pulg</option><option value="304.8,457.2">12 × 18 pulg</option><option value="330.2,482.6">13 × 19 pulg</option><option value="355.6,457.2">14 × 18 pulg</option><option value="406.4,508">16 × 20 pulg</option></optgroup><optgroup label="Marcos cuadrados (cm)"><option value="100,100">10 × 10 cm</option><option value="130,130">13 × 13 cm</option><option value="150,150">15 × 15 cm</option><option value="200,200">20 × 20 cm</option><option value="250,250">25 × 25 cm</option><option value="300,300">30 × 30 cm</option><option value="400,400">40 × 40 cm</option><option value="500,500">50 × 50 cm</option></optgroup><optgroup label="Marcos cuadrados (pulg)"><option value="127,127">5 × 5 pulg</option><option value="177.8,177.8">7 × 7 pulg</option><option value="203.2,203.2">8 × 8 pulg</option><option value="304.8,304.8">12 × 12 pulg</option></optgroup><optgroup label="Serie A · láminas y documentos (mm)"><option value="74,105">A7 · 74 × 105 mm</option><option value="105,148">A6 · 105 × 148 mm</option><option value="148,210">A5 · 148 × 210 mm</option><option value="210,297">A4 · 210 × 297 mm</option><option value="297,420">A3 · 297 × 420 mm</option></optgroup><option value="">Personalizado</option></select></label><small>Mide el vidrio o la foto que entra en el marco. Si la etiqueta indica dos medidas, elige la que coincida con tu medición.</small><label>Unidad de edición<select id="unit"><option value="10">Centímetros (cm)</option><option value="1">Milímetros (mm)</option><option value="25.4">Pulgadas (in)</option></select></label><div class="row"><label>Ancho<input id="w" type="number" step="any" min="0.001"></label><label>Alto<input id="h" type="number" step="any" min="0.001"></label></div><small id="equiv"></small><div class="actions"><button id="swap">Intercambiar ancho y alto</button></div>
+<div class="row"><label>Encuadre<select id="fit"><option value="cover">Llenar marco</option><option value="contain">Foto completa</option></select></label><label>Copias<input id="copies" type="number" min="1" max="99"></label></div><div id="pan"><label>Encuadre horizontal<input id="x" type="range" min="0" max="100"></label><label>Encuadre vertical<input id="y" type="range" min="0" max="100"></label></div><small id="quality"></small><div class="actions"><button id="remove">Quitar esta foto</button></div></div></section></aside>
+<section class="studio"><h2>Vista de impresión</h2><div class="row"><span id="count"></span><div class="actions" style="justify-content:flex-end"><button id="prev" aria-label="Hoja anterior">←</button><button id="next" aria-label="Hoja siguiente">→</button></div></div><p id="issues" class="error" role="status"></p><div class="stage" id="view"></div><small>Al imprimir, elige el mismo papel, escala 100 % y desactiva los encabezados y pies de página.</small></section></div></main><div id="printPages"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let photos=[],active=null,page=0,pages=[],paperW,paperH,blocked=false;
+function paperSize(){const custom=$('paper').value==='custom';$('customPaper').hidden=!custom;let size=custom?[$('pw').valueAsNumber,$('ph').valueAsNumber].sort((a,b)=>a-b):$('paper').value.split(',').map(Number);return $('orient').selectedIndex?size.reverse():size}
+function pack(){
+ [paperW,paperH]=paperSize(); const margin=$('margin').valueAsNumber,gap=$('gap').valueAsNumber;
+ pages=[];let issues=[];blocked=false;if($('paper').value==='custom'&&!['pw','ph'].every(k=>$(k).value&&$(k).validity.valid)){paperW=210;paperH=297;blocked=true;return 'Introduce dos lados de papel entre 10 y 558,8 mm.'}
+ if(!['gap','margin'].every(id=>$(id).value!==''&&$(id).validity.valid)){blocked=true;return 'Revisa el margen y la separación.'}
+ const W=paperW-2*margin,H=paperH-2*margin;
+ const sorted=[...photos].sort((a,b)=>b.w*b.h-a.w*a.h);
+ for(const p of sorted){
+ if(p.w>W+.00001||p.h>H+.00001){issues.push(p.name);continue}
+ for(let i=0;i<p.copies;i++){
+ let best=null;
+ for(const sheet of pages)for(const rect of sheet.free){
+ if(rect.w+.00001<p.w||rect.h+.00001<p.h)continue;
+ let score=rect.w*rect.h-p.w*p.h;if(!best||score<best.score)best={sheet,rect,score}
+ }
+ if(!best){const rect={x:margin,y:margin,w:W,h:H},sheet={free:[rect],items:[]};pages.push(sheet);best={sheet,rect}}
+ const {sheet,rect}=best;sheet.items.push({p,x:rect.x,y:rect.y});sheet.free.splice(sheet.free.indexOf(rect),1);
+ const right=rect.w-p.w-gap,below=rect.h-p.h-gap;
+ if(right>0)sheet.free.push({x:rect.x+p.w+gap,y:rect.y,w:right,h:p.h});
+ if(below>0)sheet.free.push({x:rect.x,y:rect.y+p.h+gap,w:rect.w,h:below});
+ }}
+ blocked=issues.length>0;return blocked?'No caben en el papel: '+issues.join(', ')+'. Elige un papel mayor o personalizado, prueba otra orientación o ajusta el margen.':'';
+}
+function sheetNode(sheet,preview){
+ const node=document.createElement('div');node.className='paper';node.style.aspectRatio=paperW+'/'+paperH;
+ for(const item of sheet?.items||[]){const {p,x,y}=item,box=document.createElement('div'),img=new Image();
+ box.className='frame'+($('guides').checked?' guide':'');Object.assign(box.style,{left:x/paperW*100+'%',top:y/paperH*100+'%',width:p.w/paperW*100+'%',height:p.h/paperH*100+'%'});
+ img.src=p.url;img.alt=p.name;img.style.objectFit=p.fit;img.style.objectPosition=p.fit==='cover'?p.x+'% '+p.y+'%':'center';box.append(img);node.append(box);
+ if(preview){box.onclick=()=>selectPhoto(p);box.title=p.name;}
+ }
+ if(!sheet&&preview){const empty=document.createElement('div');empty.className='empty';empty.innerHTML=photos.length?'<strong>Revisa las medidas</strong>':'<strong>Tu hoja está lista</strong><p>Añade fotos o arrástralas aquí para preparar la impresión.</p>';node.append(empty)}
+ return node
+}
+function render(){
+ $('issues').textContent=pack();page=Math.min(Math.max(page,0),Math.max(0,pages.length-1));
+ $('view').replaceChildren(sheetNode(pages[page],true));$('count').textContent=pages.length?'Hoja '+(page+1)+' de '+pages.length:'Hoja vacía';
+ $('prev').disabled=!page;$('next').disabled=page+1>=pages.length;$('print').disabled=blocked||!pages.length;$('word').disabled=exporting||blocked||!pages.length;
+ $('pageCss').textContent='@page{size:'+paperW+'mm '+paperH+'mm;margin:0}';
+ document.body.style.setProperty('--pw',paperW+'mm');document.body.style.setProperty('--ph',paperH+'mm');
+ if(active){const scale=(active.fit==='cover'?Math.min:Math.max)(active.px/active.w,active.py/active.h);$('quality').textContent='Resolución de impresión aproximada: '+Math.round(scale*25.4)+' ppp.'}
+}
+function selectPhoto(p){
+ active=p;$('strip').replaceChildren();$('editor').hidden=!p;$('none').hidden=!!p;
+ photos.forEach(f=>{const b=document.createElement('button'),im=new Image();b.className='chip';b.title=f.name;b.setAttribute('aria-label','Editar '+f.name);b.setAttribute('aria-pressed',f===p);im.src=f.url;im.alt='';b.append(im);b.onclick=()=>selectPhoto(f);$('strip').append(b)});
+ if(p){$('name').textContent=p.name;const factor=+$('unit').value;for(const k of ['w','h'])$(k).value=+(p[k]/factor).toFixed(5);const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:4});$('equiv').textContent=[[10,'cm'],[1,'mm'],[25.4,'in']].map(([f,u])=>fmt(p.w/f)+' × '+fmt(p.h/f)+' '+u).join('  ·  ');
+ $('preset').value=Array.from($('preset').options).some(o=>o.value===p.w+','+p.h)?p.w+','+p.h:'';
+ for(const k of ['copies','x','y','fit'])$(k).value=p[k];$('pan').hidden=p.fit!=='cover'}
+ render()
+}
+async function addFiles(files){
+ let last,failed=[];for(const f of files){const url=URL.createObjectURL(f),img=new Image();img.src=url;
+ try{await img.decode();let landscape=img.naturalWidth>img.naturalHeight;
+ last={name:f.name,url,px:img.naturalWidth,py:img.naturalHeight,w:landscape?150:100,h:landscape?100:150,copies:1,fit:'cover',x:50,y:50};photos.push(last)}
+ catch{URL.revokeObjectURL(url);failed.push(f.name)}}
+ $('msg').textContent=failed.length?'No se pudo abrir: '+failed.join(', '):'';selectPhoto(last||active)
+}
+$('add').onclick=()=>$('files').click();$('files').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();if(!exporting)addFiles([...e.dataTransfer.files])});
+for(const id of ['paper','pw','ph','orient','gap','margin','guides'])$(id).oninput=render;
+$('preset').onchange=e=>{if(e.target.value){[active.w,active.h]=e.target.value.split(',').map(Number);selectPhoto(active)}else{$('w').focus()}};
+for(const id of ['w','h','copies'])$(id).onchange=e=>{const el=e.target;if(!el.value||!el.validity.valid){el.reportValidity();selectPhoto(active);return}active[id]=id==='copies'?el.valueAsNumber:+(el.valueAsNumber*+$('unit').value).toFixed(3);selectPhoto(active)};
+$('unit').onchange=()=>selectPhoto(active);
+$('swap').onclick=()=>{[active.w,active.h]=[active.h,active.w];selectPhoto(active)};
+$('fit').onchange=e=>{active.fit=e.target.value;selectPhoto(active)};
+for(const k of ['x','y'])$(k).oninput=e=>{active[k]=+e.target.value;render()};
+$('remove').onclick=()=>{const i=photos.indexOf(active);URL.revokeObjectURL(active.url);photos.splice(i,1);selectPhoto(photos[Math.min(i,photos.length-1)]||null)};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+function printSheets(){const target=$('printPages');target.replaceChildren();if(!blocked)for(const s of pages)target.append(sheetNode(s,false))}
+window.onbeforeprint=()=>{if(!$('printPages').childElementCount)printSheets()};window.onafterprint=()=>$('printPages').replaceChildren();
+$('print').onclick=async()=>{printSheets();await Promise.all(Array.from($('printPages').querySelectorAll('img'),im=>im.decode()));window.print()};
+// El contenedor DOCX usa entradas ZIP sin compresión: las imágenes ya son JPEG.
+const utf8=new TextEncoder();
+const crcTable=Uint32Array.from({length:256},(_,v)=>{
+ for(let bit=0;bit<8;bit++)v=(v>>>1)^((v&1)?0xedb88320:0);
+ return v>>>0;
+});
+function zipWord(entries){
+ const chunks=[],directory=[];let offset=0,dirSize=0;
+ function header(size,fields){
+  const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);
+  for(const [pos,value,length] of fields){
+   if(length===4)view.setUint32(pos,value,true);else view.setUint16(pos,value,true);
+  }return bytes;
+ }
+ for(const [path,data] of entries){
+  const name=utf8.encode(path),bytes=typeof data==='string'?utf8.encode(data):data;
+  let crc=0xffffffff;for(const byte of bytes)crc=crcTable[(crc^byte)&255]^(crc>>>8);crc=(crc^0xffffffff)>>>0;
+  const n=bytes.length;
+  const local=header(30,[[0,0x04034b50,4],[4,20],[12,33],[14,crc,4],[18,n,4],[22,n,4],[26,name.length]]);
+  chunks.push(local,name,bytes);
+  directory.push(header(46,[[0,0x02014b50,4],[4,20],[6,20],[14,33],[16,crc,4],[20,n,4],[24,n,4],[28,name.length],[42,offset,4]]),name);
+  offset+=30+name.length+n;dirSize+=46+name.length;
+ }
+ const end=header(22,[[0,0x06054b50,4],[8,entries.length],[10,entries.length],[12,dirSize,4],[16,offset,4]]);
+ return new Blob([...chunks,...directory,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+async function framedPhoto(p,guide){
+ const im=new Image();im.src=p.url;await im.decode();
+ const ratio=p.fit==='contain'?Math.min(p.w/im.naturalWidth,p.h/im.naturalHeight):Math.max(p.w/im.naturalWidth,p.h/im.naturalHeight);
+ const density=Math.min(1/ratio,24,4096/Math.max(p.w,p.h));
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(p.w*density));c.height=Math.max(1,Math.round(p.h*density));
+ const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.imageSmoothingQuality='high';
+ const dw=im.naturalWidth*ratio*c.width/p.w,dh=im.naturalHeight*ratio*c.height/p.h;
+ ctx.drawImage(im,(c.width-dw)*(p.fit==='cover'?p.x/100:.5),(c.height-dh)*(p.fit==='cover'?p.y/100:.5),dw,dh);
+ if(guide){const line=Math.max(.5,density*.12);ctx.strokeStyle='#888';ctx.lineWidth=line;ctx.setLineDash([density,density]);ctx.strokeRect(line/2,line/2,c.width-line,c.height-line)}
+ const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.98));c.width=c.height=1;
+ if(!blob)throw Error('imagen');return new Uint8Array(await blob.arrayBuffer())
+}
+function makeWord(layout,images,width,height){
+ const ns='http://schemas.openxmlformats.org/',office=ns+'officeDocument/2006/relationships',pkg=ns+'package/2006/relationships';
+ const emu=mm=>Math.round(mm*36000),twip=mm=>Math.round(mm*1440/25.4);
+ let serial=0;
+ function drawing({p,x,y}){
+  const id=++serial,img=images.get(p).id,w=emu(p.w),h=emu(p.h);
+  return `<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${id}" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>${emu(x)}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>${emu(y)}</wp:posOffset></wp:positionV><wp:extent cx="${w}" cy="${h}"/><wp:wrapNone/><wp:docPr id="${id}" name="Foto ${id}"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="${ns}drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="Foto ${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${img}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>`;
+ }
+ const paragraphs=layout.map((s,i)=>'<w:p><w:pPr>'+(i?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>'+s.items.map(drawing).join('')+'</w:p>').join('');
+ const doc=`<w:document xmlns:w="${ns}wordprocessingml/2006/main" xmlns:wp="${ns}drawingml/2006/wordprocessingDrawing" xmlns:a="${ns}drawingml/2006/main" xmlns:pic="${ns}drawingml/2006/picture" xmlns:r="${office}"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="${twip(width)}" w:h="${twip(height)}" w:orient="${width>height?'landscape':'portrait'}"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const files=[...images.values()];
+ return zipWord([
+ ['[Content_Types].xml',`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+ ['_rels/.rels',`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${office}/officeDocument" Target="word/document.xml"/></Relationships>`],
+ ['word/document.xml',doc],['word/_rels/document.xml.rels',`<Relationships xmlns="${pkg}">${files.map(f=>`<Relationship Id="rId${f.id}" Type="${office}/image" Target="media/foto${f.id}.jpg"/>`).join('')}</Relationships>`],...files.map(f=>['word/media/foto'+f.id+'.jpg',f.bytes])]);
+}
+let exporting=false;
+$('word').onclick=async()=>{
+ if(exporting||blocked||!pages.length)return;
+ exporting=true;$('word').disabled=true;$('msg').textContent='Preparando el documento de Word…';
+ const panel=document.querySelector('.grid');panel.inert=true;$('add').disabled=true;
+ try{
+  const images=new Map(),layout=pages,width=paperW,height=paperH,guide=$('guides').checked;
+  for(const p of photos.slice())images.set(p,{id:images.size+1,bytes:await framedPhoto(p,guide)});
+  const url=URL.createObjectURL(makeWord(layout,images,width,height)),link=document.createElement('a');
+  link.href=url;link.download='Fotos_para_portarretratos.docx';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);$('msg').textContent='Documento generado. En Word imprime al 100 % en el papel seleccionado.';
+ }catch{$('msg').textContent='No se pudo generar el documento. Prueba con menos imágenes y vuelve a exportar.'}
+ finally{panel.inert=false;$('add').disabled=false;exporting=false;render()}
+};
+
+render();
+</script></html>
