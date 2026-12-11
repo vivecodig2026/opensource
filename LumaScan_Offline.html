@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172842">
+<meta name="description" content="Mejora local de fotografías de documentos. Iluminación, perspectiva y exportación sin internet.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LumaScan · Documentos más claros</title>
+<style>
+:root{color-scheme:light;--ink:#172842;--muted:#637187;--line:#dce3ec;--bg:#f3f5f9;--blue:#345de3;--blue-dark:#2444b3;--pale:#edf2ff;--green:#167365;--radius:16px;--shadow:0 10px 40px #1728420d;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,summary{font:inherit}button,select{min-height:42px}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;transition:background .16s,box-shadow .16s}button:hover:not(:disabled){background:#f2f5fb;border-color:#bac7da}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6986ff;outline-offset:3px}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover:not(:disabled){background:var(--blue-dark);border-color:var(--blue-dark)}.quiet{border-color:transparent;background:transparent}.small{font-size:12px;min-height:36px;padding:7px 10px}.icon-btn{padding:8px;width:42px;flex-shrink:0}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}h1,h2,h3,p{margin:0}a{color:var(--blue)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 28px;background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--ink);color:#fff}.brandmark svg{width:28px;height:28px}.brand h1{font-size:22px;line-height:1.1;letter-spacing:-.8px}.brand p{font-size:12px;color:var(--muted);margin-top:4px}.top-actions{display:flex;align-items:center;gap:9px}.offline-pill{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--green);background:#edf8f5;border:1px solid #d6eee7;border-radius:99px;padding:7px 11px;margin-right:9px;white-space:nowrap}.offline-pill:before{content:"";height:6px;width:6px;border-radius:100%;background:var(--green)}.workspace{display:grid;grid-template-columns:304px minmax(0,1fr);max-width:1800px;margin:auto;min-height:calc(100dvh - 85px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 21px;display:flex;flex-direction:column;gap:23px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}.section-head h2{font-size:14px;letter-spacing:-.2px}.step{color:#91a0b3;font-size:11px;margin-right:7px}.auto-card{background:var(--pale);border:1px solid #dbe4ff;padding:14px;border-radius:13px}.auto-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#2949af}.auto-card p{font-size:12px;color:#52668f;margin-top:6px}.profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.profile{flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;font-size:12px;position:relative;text-align:left}.profile span{font-size:10px;color:var(--muted);font-weight:400}.profile[aria-pressed="true"]{background:var(--pale);border-color:#91a9ff;color:#2949af;box-shadow:inset 0 0 0 1px #91a9ff}.profile[aria-pressed="true"]:after{content:"";position:absolute;top:12px;right:10px;width:5px;height:5px;border-radius:100%;background:var(--blue)}.hint{color:var(--muted);font-size:12px}.separator{border:0;border-top:1px solid var(--line);margin:0}.geometry-actions{display:flex;gap:7px;margin-top:9px}.geometry-actions .grow{flex:1;font-size:12px;padding:8px}.advanced{border:1px solid var(--line);border-radius:12px;padding:0 13px}.advanced summary{font-size:12px;font-weight:650;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}.advanced summary:after{content:"+";font-size:17px;color:var(--muted)}.advanced[open] summary:after{content:"−"}.controls{padding:4px 0 13px;display:flex;flex-direction:column;gap:16px}.range-label{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;margin-bottom:6px}.range-label output{font-variant-numeric:tabular-nums;color:var(--blue);font-size:11px}.range-note{font-size:10px;color:var(--muted);margin-top:3px}input[type=range]{display:block;width:100%;margin:0;height:30px;accent-color:var(--blue);cursor:pointer;touch-action:pan-y}select{width:100%;padding:9px 28px 9px 10px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;font-size:12px}.export-card{margin-top:auto;background:#f7f9fc;border:1px solid var(--line);border-radius:13px;padding:15px}.export-card h2{font-size:14px;margin-bottom:10px}.field-row{display:flex;gap:8px}.field{flex:1;min-width:0}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.full{width:100%}.export-card .primary{margin-top:12px}.export-card .hint{margin-top:8px;text-align:center;font-size:10px;overflow-wrap:anywhere}.privacy{font-size:10px;color:var(--muted);display:flex;align-items:flex-start;gap:7px;line-height:1.6}.privacy svg{width:14px;height:14px;margin-top:2px}.viewer{min-width:0;padding:22px 27px 18px;display:flex;flex-direction:column;gap:13px}.viewer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-title h2{font-size:16px;letter-spacing:-.3px}.viewer-title p{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:36vw}.view-tabs{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:#e6ebf2;gap:2px}.view-tabs button{font-size:11px;min-height:32px;border:0;background:transparent;padding:7px 11px;color:var(--muted);border-radius:7px}.view-tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #17284214}.stage{position:relative;flex:1;min-height:470px;height:calc(100dvh - 285px);max-height:980px;border:1px solid #d8e0eb;border-radius:var(--radius);background-color:#e9eef5;background-image:radial-gradient(#b6c3d14a .7px,transparent .7px);background-size:12px 12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.stage:not(.has-image){height:auto;min-height:510px;max-height:none}.stage.dragover{outline:3px dashed var(--blue);outline-offset:-8px;background:#e1e9ff}.drop-overlay{display:none;position:absolute;inset:0;z-index:9;background:#edf2fff2;align-items:center;justify-content:center;color:var(--blue);font-weight:700}.dragover .drop-overlay{display:flex}.empty{max-width:470px;text-align:center;padding:35px}.empty-art{width:146px;height:133px;margin:0 auto 20px;display:block}.empty h3{font-size:25px;letter-spacing:-.8px;line-height:1.25;margin-bottom:10px}.empty p{font-size:13px;color:var(--muted);line-height:1.7}.empty-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.empty-foot{font-size:10px!important;margin-top:18px}.canvas-scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:block;padding:26px}.image-wrap{position:relative;background:#fff;box-shadow:0 14px 45px #17284226;margin:auto;flex-shrink:0}.image-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.image-wrap .before{z-index:2}.split-line{z-index:3;position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #17284255;pointer-events:none;left:50%}.split-line:after{content:"↔";position:absolute;top:49%;left:-16px;width:34px;height:34px;display:grid;place-items:center;border-radius:100%;background:#fff;color:var(--ink);box-shadow:0 2px 9px #17284233;font-size:17px}.canvas-label{position:absolute;top:10px;padding:4px 8px;border-radius:5px;background:#172842d9;color:#fff;font-size:9px;letter-spacing:.4px;z-index:4;pointer-events:none;max-width:47%}.canvas-label.left{left:10px}.canvas-label.right{right:10px}.compare-control{display:flex;align-items:center;gap:11px;font-size:11px;color:var(--muted);padding:0 4px;justify-content:center}.compare-control input{max-width:260px;height:28px;flex:1}.viewer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.zoom-tools{display:flex;align-items:center;gap:4px}.zoom-tools button{min-height:31px;font-size:11px;padding:5px 8px}.zoom-tools .icon-btn{width:30px}.zoom-tools .icon{width:14px;height:14px}.zoom-label{font-size:11px;color:var(--muted);min-width:40px;text-align:center}.status{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:11px}.status-dot{width:6px;height:6px;border-radius:100%;background:#9aa8ba}.status.ready .status-dot{background:var(--green)}.diagnostics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:11px 13px;background:#ffffffab;border:1px solid var(--line);border-radius:11px}.metric p{font-size:10px;color:var(--muted);margin-bottom:2px}.metric strong{display:block;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}.notice{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:10px;background:#fff9eb;border:1px solid #f1e2b9;color:#786234;font-size:11px;line-height:1.55}.notice svg{width:17px;height:17px;flex-shrink:0;margin-top:1px}.notice.neutral{background:#f5f8ff;border-color:#dfe7fa;color:#536485}.busy-banner{position:absolute;bottom:18px;left:18px;right:18px;z-index:6;background:#172842ee;color:#fff;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px);box-shadow:0 8px 22px #17284222}.busy-banner .text{flex:1;font-size:12px}.busy-banner p{font-size:10px;color:#bac8df;margin-top:2px}.busy-banner button{color:#fff;border-color:#7a8da9;background:transparent;min-height:30px;font-size:11px}.spinner{width:20px;height:20px;border:2px solid #ffffff33;border-top-color:#fff;border-radius:100%;animation:spin .8s linear infinite}.progress-track{height:2px;border-radius:2px;background:#ffffff30;margin-top:7px;overflow:hidden}.progress-fill{width:0;height:100%;background:#9bb2ff;transition:width .15s}.help-button{font-size:11px;color:var(--muted);gap:5px}.help-button .icon{width:15px;height:15px}.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(600px,92vw);background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;box-shadow:0 7px 30px #17284233;font-size:13px;z-index:30;text-align:center}.toast.error{background:#923c3c}dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 80px #13253a38;padding:0;color:var(--ink);max-width:min(96vw,820px);width:820px;max-height:94dvh;background:#fff}dialog::backdrop{background:#0b182db3;backdrop-filter:blur(3px)}.dialog-head{padding:19px 22px;display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:18px;letter-spacing:-.5px}.dialog-head p{font-size:12px;color:var(--muted);margin-top:4px}.dialog-body{padding:20px 22px;overflow:auto;max-height:calc(90dvh - 150px)}.dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 22px;border-top:1px solid var(--line);background:#f8fafc}.dialog-foot .buttons{display:flex;gap:8px}.crop-area{padding:15px;background:#e9eef5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.crop-board{position:relative;max-width:100%;touch-action:none}.crop-board canvas{width:100%;height:100%;display:block}.crop-board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:none}.crop-board circle{fill:#fff;stroke:var(--blue);stroke-width:3;cursor:grab;touch-action:none}.crop-board circle:focus{fill:#c9d7ff}.crop-board text{font-size:12px;fill:#fff;pointer-events:none;font-weight:700;paint-order:stroke;stroke:#172842;stroke-width:3px}.crop-info{font-size:11px;color:var(--muted);margin-top:12px;min-height:32px}.help-content{font-size:13px;line-height:1.75}.help-content h3{font-size:14px;margin:17px 0 7px}.help-content h3:first-child{margin-top:0}.help-content ol,.help-content ul{padding-left:21px;margin:8px 0 15px}.help-content li{margin-bottom:7px}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.help-box{padding:14px;background:#f6f8fc;border:1px solid var(--line);border-radius:11px;font-size:12px}.help-box strong{display:block;margin-bottom:6px}.tag{display:inline-flex;padding:2px 7px;background:#e7ecf6;border-radius:5px;font-size:10px;color:#546a89}.footer-line{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8a98ac;font-size:10px;margin-top:0}.sample-tag{color:#526cc1;font-size:10px}noscript{display:block;padding:25px;background:#fff0e8;color:#8a4221} .export-state{font-size:11px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}.error-banner{background:#fff0ef;color:#8b3434;border:1px solid #f3ceca;padding:12px 14px;border-radius:10px;font-size:12px;display:flex;gap:10px;align-items:center}.error-banner span{flex:1}.error-banner button{min-height:30px;padding:4px;background:transparent;border:0;color:inherit}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(min-width:1500px){.sidebar{padding:28px 23px}.workspace{grid-template-columns:324px minmax(0,1fr)}.viewer{padding:25px 35px}.stage{min-height:600px}}@media(max-width:1050px){.topbar{padding:16px 20px}.workspace{grid-template-columns:280px minmax(0,1fr)}.sidebar{padding:20px 16px}.viewer{padding:20px 16px}.viewer-heading{align-items:flex-start;flex-wrap:wrap}.view-tabs{margin-left:auto}.viewer-title p{max-width:38vw}.metric{padding:9px}.metric strong{font-size:11px}.offline-pill{margin-right:0}.top-actions .camera-label{display:none}}@media(max-width:760px){.topbar{padding:15px 16px;flex-wrap:wrap;gap:14px}.brandmark{width:38px;height:38px;border-radius:11px}.brand h1{font-size:20px}.brand p{font-size:10px}.top-actions{width:100%;gap:8px}.top-actions button{flex:1;font-size:12px}.top-actions .camera-label{display:inline}.offline-pill{position:absolute;right:16px;top:19px;font-size:10px;padding:5px 8px}.workspace{display:flex;flex-direction:column;min-height:auto}.viewer{order:1;padding:17px 14px 15px;gap:10px}.sidebar{order:2;border-right:0;border-top:1px solid var(--line);padding:22px 18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.sidebar>.export-card,.sidebar>.privacy,.sidebar>.advanced{grid-column:1/-1}.sidebar>.separator{display:none}.viewer-heading{gap:11px}.viewer-title h2{font-size:14px}.viewer-title p{max-width:65vw}.view-tabs{width:100%;margin:0}.view-tabs button{flex:1;min-height:35px;font-size:12px}.stage{flex:none;min-height:320px;height:52dvh;max-height:630px;border-radius:13px}.empty{padding:25px 18px}.empty-art{width:105px;height:90px;margin-bottom:15px}.empty h3{font-size:22px}.empty p{font-size:12px}.empty-buttons{margin-top:15px}.empty-buttons button{font-size:12px}.empty-foot{margin-top:11px}.diagnostics{gap:7px}.metric{padding:9px 8px}.metric p{font-size:9px}.metric strong{font-size:10px}.notice{font-size:10px}.viewer-bottom{flex-wrap:wrap;gap:5px}.canvas-scroll{padding:17px}.status{font-size:10px}.section-head h2{font-size:13px}.auto-card{padding:12px}.auto-card p{font-size:11px}.profiles{gap:6px}.profile{padding:10px 9px;font-size:11px}.profile span{font-size:9px}.profile[aria-pressed=true]:after{top:7px;right:7px}.geometry-actions{flex-wrap:wrap}.geometry-actions .grow{flex-basis:100%;order:-1}.geometry-actions .icon-btn{flex:1}.export-card{padding:17px}.export-card .primary{min-height:46px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}.controls .full{grid-column:1/-1}.dialog-head{padding:16px}.dialog-body{padding:14px}.dialog-foot{padding:12px 14px;flex-wrap:wrap}.dialog-foot .buttons{margin-left:auto}.crop-area{padding:10px}.help-grid{grid-template-columns:1fr}.busy-banner{bottom:10px;left:10px;right:10px;padding:12px}.footer-line{font-size:9px}}@media(max-width:390px){.sidebar{display:flex;flex-direction:column}.controls{grid-template-columns:1fr}.brand p{max-width:190px}.offline-pill{font-size:9px}.diagnostics{grid-template-columns:1fr 1fr}.diagnostics .metric:last-child{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px}.empty-buttons{gap:6px}.empty-buttons button{font-size:12px}.busy-banner .text{font-size:11px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 16v4h14v-4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4v15H4z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3M20 3v4m-2-2h4"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4M8 8h8v8H8z"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M4 9h6M4 9V3m0 6a9 9 0 1 1-1 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M20 9h-6m6 0V3m0 6a9 9 0 1 0 1 7"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 3 6v6c0 5 9 9 9 9s9-4 9-9V6zM8 12l3 3 5-6"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></symbol></svg>
+<noscript>LumaScan necesita JavaScript para procesar las fotografías. Abre este archivo en un navegador con JavaScript habilitado.</noscript>
+<header class="topbar">
+ <div class="brand"><div class="brandmark"><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg></div><div><h1>LumaScan<span style="font-size:11px;letter-spacing:0;font-weight:500;margin-left:7px;color:#8b99ad">2.0</span></h1><p>Documentos más claros, en tu dispositivo.</p></div></div>
+ <div class="top-actions"><span class="offline-pill">Sin internet</span><button type="button" id="cameraBtn" aria-label="Tomar foto"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span class="camera-label">Tomar foto</span></button><button class="primary" type="button" data-open-upload><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Cargar foto</button></div>
+ <input id="fileInput" type="file" accept="image/*" hidden><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+</header>
+<main class="workspace">
+ <aside class="sidebar" aria-label="Ajustes del documento">
+  <section><div class="section-head"><h2><span class="step">01</span>Mejora de imagen</h2><span class="tag" id="modeTag">Automática</span></div>
+   <div class="auto-card"><div class="auto-title"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Lista desde la primera foto</div><p id="autoDescription">La luz, el contraste y la suavidad se ajustan al cargar. No necesitas configurar nada.</p></div>
+   <div class="profiles" role="group" aria-label="Estilo de mejora"><button class="profile" data-profile="auto" aria-pressed="true">Pantalla<span>Automático · recomendado</span></button><button class="profile" data-profile="color" aria-pressed="false">Color suave<span>Sellos y resaltados</span></button><button class="profile" data-profile="gray" aria-pressed="false">Grises<span>Lectura sin color</span></button><button class="profile" data-profile="bw" aria-pressed="false">Blanco y negro<span>Texto impreso</span></button></div>
+  </section>
+  <hr class="separator">
+  <section><div class="section-head"><h2><span class="step">02</span>Encuadre</h2></div><p class="hint">Si la foto está inclinada, ajusta las cuatro esquinas del documento.</p><div class="geometry-actions"><button class="icon-btn needs-image" id="rotateLeft" title="Girar a la izquierda" aria-label="Girar 90 grados a la izquierda" disabled><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="grow needs-image" id="cropBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg>Recortar y enderezar</button><button class="icon-btn needs-image" id="rotateRight" title="Girar a la derecha" aria-label="Girar 90 grados a la derecha" disabled><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div><button id="restoreFrame" class="quiet small full" hidden>Restaurar encuadre de la foto</button></section>
+  <details class="advanced" id="advanced"><summary>Ajustes opcionales <span style="font-size:10px;font-weight:400;color:var(--muted)" id="manualTag">Personalizar</span></summary><div class="controls" id="controls">
+   <div><div class="range-label"><label for="illumination">Equilibrar iluminación</label><output for="illumination" id="illuminationVal">—</output></div><input id="illumination" type="range" min="0" max="100" value="65" disabled></div>
+   <div><div class="range-label"><label for="glare">Contraste en luces</label><output for="glare" id="glareVal">—</output></div><input id="glare" type="range" min="0" max="100" value="30" disabled><p class="range-note">Mejora detalle que aún existe.</p></div>
+   <div><div class="range-label"><label for="moire">Suavizar trama de pantalla</label><output for="moire" id="moireVal">—</output></div><input id="moire" type="range" min="0" max="100" value="25" disabled><p class="range-note">Un valor alto puede suavizar letras.</p></div>
+   <div><div class="range-label"><label for="denoise">Reducir ruido</label><output for="denoise" id="denoiseVal">—</output></div><input id="denoise" type="range" min="0" max="100" value="15" disabled></div>
+   <div><div class="range-label"><label for="contrast">Contraste</label><output for="contrast" id="contrastVal">—</output></div><input id="contrast" type="range" min="-40" max="80" value="10" disabled></div>
+   <div><div class="range-label"><label for="brightness">Brillo</label><output for="brightness" id="brightnessVal">—</output></div><input id="brightness" type="range" min="-30" max="30" value="0" disabled></div>
+   <div><div class="range-label"><label for="sharpness">Realce de letras</label><output for="sharpness" id="sharpnessVal">—</output></div><input id="sharpness" type="range" min="0" max="100" value="20" disabled></div>
+   <div><div class="range-label"><label for="saturation">Intensidad del color</label><output for="saturation" id="saturationVal">—</output></div><input id="saturation" type="range" min="0" max="150" value="100" disabled></div>
+   <button id="autoReset" class="small full needs-image" disabled><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Volver al ajuste automático</button>
+  </div></details>
+  <section class="export-card"><h2><span class="step">03</span>Guardar documento</h2><div class="field-row"><div class="field"><label for="exportFormat">Formato</label><select id="exportFormat"><option value="png">PNG · máxima fidelidad</option><option value="jpeg">JPG · archivo ligero</option><option value="pdf">PDF · para imprimir</option></select></div><div class="field" id="paperField" hidden><label for="paperSize">Página</label><select id="paperSize"><option value="a4">A4</option><option value="letter">Carta</option><option value="image">Imagen</option></select></div></div><button class="primary full needs-result" id="exportBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Descargar documento</button><button class="full small" id="shareBtn" hidden style="margin-top:7px"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Compartir archivo preparado</button><p class="hint" id="exportHint">Se guardará la imagen mejorada.</p><p class="export-state" id="exportState" hidden></p></section>
+  <div class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>La foto se procesa aquí y no se sube a ningún servidor. Descarga el resultado antes de cerrar.</span></div>
+ </aside>
+ <section class="viewer" aria-label="Vista del documento">
+  <div class="viewer-heading"><div class="viewer-title"><h2 id="viewTitle">Tu documento, a la vista</h2><p id="fileName">Carga una foto para empezar.</p></div><div class="view-tabs" role="group" aria-label="Comparación de imagen"><button data-view="after" aria-pressed="true" disabled>Mejorada</button><button data-view="split" aria-pressed="false" disabled>Comparar</button><button data-view="before" aria-pressed="false" disabled>Sin mejora</button></div></div>
+  <div id="errorBanner" class="error-banner" role="alert" hidden><span id="errorText"></span><button id="closeError" aria-label="Cerrar aviso"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="stage" id="stage" aria-busy="false">
+   <div class="empty" id="emptyState">
+    <svg class="empty-art" viewBox="0 0 160 145" fill="none" aria-hidden="true"><rect x="9" y="15" width="128" height="90" rx="9" fill="#d9e1ec" stroke="#bcc9dc"/><path d="M64 105v15m-24 2h60" stroke="#a8b8ce" stroke-width="4" stroke-linecap="round"/><rect x="26" y="5" width="87" height="119" rx="7" transform="rotate(-5 26 5)" fill="#fff" stroke="#c2cfe1"/><rect x="41" y="25" width="47" height="7" rx="2" transform="rotate(-5 41 25)" fill="#345de3"/><path d="m42 48 49-4m-48 14 42-3m-41 14 49-4m-48 15 34-3m-33 14 45-4" stroke="#c7d2e4" stroke-width="4" stroke-linecap="round"/><rect x="99" y="79" width="49" height="49" rx="14" fill="#345de3"/><path d="m112 103 8 8 15-17" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="eyebrow">FOTOGRAFÍA → DOCUMENTO</span><h3 style="margin-top:9px">Una foto. Menos distracciones.</h3><p>Equilibra la luz y mejora la lectura de un documento fotografiado en una pantalla.</p><div class="empty-buttons"><button class="primary" data-open-upload><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Elegir una foto</button><button id="demoBtn">Probar una muestra</button></div><p class="empty-foot">JPG, PNG y WebP · También puedes arrastrar o pegar una imagen.</p>
+   </div>
+   <div class="canvas-scroll" id="canvasScroll" hidden><div class="image-wrap" id="imageWrap"><canvas id="afterCanvas" aria-label="Fotografía mejorada"></canvas><canvas id="beforeCanvas" class="before" aria-label="Fotografía antes de la mejora, con el mismo encuadre"></canvas><div class="split-line" id="splitLine" hidden></div><span class="canvas-label left" id="beforeLabel" hidden>Sin mejora</span><span class="canvas-label right" id="afterLabel" hidden>Mejorada</span></div></div>
+   <div class="drop-overlay" aria-hidden="true">Suelta aquí tu fotografía</div>
+   <div class="busy-banner" id="busyBanner" hidden><div class="spinner" aria-hidden="true"></div><div class="text"><span id="busyText">Mejorando imagen…</span><p id="busyDetail">Conservando el contenido de tu documento.</p><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div><button id="cancelBtn">Cancelar</button></div>
+  </div>
+  <div id="compareControl" class="compare-control" hidden><label for="compareRange">Sin mejora</label><input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Porcentaje de la imagen original visible"><span>Mejorada</span></div>
+  <div class="viewer-bottom"><div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">Todo listo para comenzar</span></div><div class="zoom-tools" aria-label="Ampliación de la imagen"><button class="icon-btn needs-image" id="zoomOut" aria-label="Alejar" disabled><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="zoom-label" id="zoomValue">Ajustar</span><button class="icon-btn needs-image" id="zoomIn" aria-label="Acercar" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><button id="zoomFit" class="quiet needs-image" disabled>Ajustar</button><button id="zoomReal" class="quiet needs-image" disabled>100 %</button></div></div>
+  <div class="diagnostics" id="diagnostics"><div class="metric"><p>Resolución de salida</p><strong id="metaResolution">—</strong></div><div class="metric"><p>Iluminación de entrada</p><strong id="metaLighting">Sin analizar</strong></div><div class="metric"><p>Ajuste aplicado</p><strong id="metaAction">Automático al cargar</strong></div></div>
+  <div class="notice" id="qualityNotice"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="qualityText">Si un reflejo ha borrado las letras, será necesario tomar otra foto. La app mejora el detalle que la cámara sí registró.</span></div>
+  <div class="footer-line"><span id="previewInfo">Procesamiento local · Una imagen a la vez</span><button id="helpBtn" class="quiet small help-button"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Guía de captura y uso</button></div>
+ </section>
+</main>
+<dialog id="cropDialog" aria-labelledby="cropTitle"><div class="dialog-head"><div><h2 id="cropTitle">Ajusta las cuatro esquinas</h2><p>Arrastra cada punto hasta una esquina del documento.</p></div><button class="icon-btn" id="cropClose" aria-label="Cerrar recorte"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body"><div class="crop-area"><div class="crop-board" id="cropBoard"><canvas id="cropCanvas"></canvas><svg id="cropSvg" aria-label="Esquinas del recorte"><path id="cropShade" fill="#091b38" fill-opacity=".58" fill-rule="evenodd"/><polygon id="cropPolygon" fill="#345de310" stroke="#8aa7ff" stroke-width="2" vector-effect="non-scaling-stroke"/><g id="cropHandles"></g></svg></div></div><p id="cropInfo" class="crop-info" role="status" aria-live="polite">También puedes seleccionar un punto y usar las flechas del teclado. El recorte se aplicará cuando lo confirmes.</p></div><div class="dialog-foot"><button class="small" id="suggestCrop">Sugerir bordes</button><div class="buttons"><button id="cropCancel">Cancelar</button><button class="primary" id="applyCrop">Aplicar encuadre</button></div></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><h2 id="helpTitle">Una buena captura hace la diferencia</h2><p>Guía rápida · LumaScan 2.0</p></div><button class="icon-btn" id="helpClose" aria-label="Cerrar guía"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body help-content"><h3>Empieza en tres pasos</h3><ol><li><strong>Carga la foto.</strong> El perfil Pantalla aplica una corrección automática moderada. “Tomar foto” solicita la cámara trasera cuando el navegador y el dispositivo lo permiten.</li><li><strong>Revisa el resultado.</strong> En Comparar, mueve la barra para revisar letras pequeñas, firmas y sellos. Si hace falta, recorta las cuatro esquinas; los ajustes adicionales están cerrados por defecto.</li><li><strong>Descarga.</strong> PNG conserva mejor el detalle, JPG ocupa menos y PDF crea una página lista para imprimir. El PDF contiene una imagen; no reconoce ni hace seleccionable el texto.</li></ol><h3>Al fotografiar una pantalla de PC</h3><ul><li>Cuando tengas acceso al archivo original o a una captura de pantalla, úsalo: evita reflejos, trama y desenfoque de la cámara.</li><li>Limpia la lente y desactiva el flash. Reduce reflejos de ventanas o lámparas cambiando ligeramente tu posición.</li><li>Mantén el teléfono estable y lo más paralelo posible al documento. Amplía el texto en el PC para que las letras ocupen más píxeles.</li><li>Ajusta el brillo del monitor y la exposición del teléfono hasta que el texto se vea completo; evita las zonas blancas donde desaparecen las letras.</li><li>Si aparecen ondas o franjas, prueba otra distancia y toma varias fotos. La app suaviza patrones finos; no garantiza eliminar interferencia ni bandas intensas.</li></ul><div class="help-grid"><div class="help-box"><strong>Para preservar información</strong>Usa Pantalla o Color suave para sellos, firmas y resaltados. El modo Blanco y negro puede perder texto tenue y colores. Verifica el resultado antes de usarlo.</div><div class="help-box"><strong>Límites del procesamiento</strong>No inventa letras ni reconstruye texto completamente tapado, blanco o desenfocado. La nitidez es un realce de bordes, no una lectura OCR.</div></div><h3>Archivos, memoria y privacidad</h3><p>Un único HTML, sin bibliotecas ni fuentes externas. Se trabaja con una imagen por sesión, hasta 8 megapíxeles (6 en dispositivos que informan poca memoria); se avisa si una foto se reduce. La vista previa es más ligera y la descarga se recalcula a la resolución de trabajo. Las fotos no se guardan entre sesiones. Los archivos muy grandes, dañados o en formatos no compatibles se rechazan con un aviso.</p><p style="margin-top:12px">Si el visor de archivos del teléfono muestra sólo una vista previa, abre este HTML con un navegador. La disponibilidad de cámara, descarga y compartir depende del navegador. No hace falta registrarse.</p><h3>Acerca de la muestra</h3><p>“Probar una muestra” genera un documento sintético con variaciones de luz y trama. Sirve para explorar los controles; no reemplaza una prueba con fotos reales.</p></div><div class="dialog-foot"><span class="hint">Tus fotos permanecen en este dispositivo.</span><button class="primary" id="helpDone">Entendido</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script id="engineSource">/*
+ * LumaScan — local document image engine, version 1.0.0.
+ * No network, OCR, neural reconstruction, imports or canvas dependencies.
+ * Plain IIFE so exactly the same source runs in a Web Worker or the UI fallback.
+ *
+ * Design notes:
+ * - Illumination is an estimated local upper luminance quantile, interpolated
+ *   from a small grid. It is a heuristic paper-background estimate, not a
+ *   detector of glare, paper boundaries or image quality.
+ * - "glare" expands the contrast of existing bright-region samples. It cannot
+ *   reconstruct letters erased by saturation, occlusion or defocus.
+ * - Small edge-limited smoothing reduces some pixel/chroma interference; it is
+ *   not a complete de-moiré or rolling-shutter correction algorithm.
+ * - B/W uses a local mean/standard-deviation threshold computed with sliding
+ *   sums. Its window scales with image size. It deliberately remains optional.
+ * - The input is immutable, transparency is composited on white, every border
+ *   pixel is written, and all output alpha bytes equal 255.
+ */
+(function (scope) {
+  'use strict';
+
+  const VERSION = '1.0.0';
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const byte = v => clamp(Math.round(v), 0, 255);
+  const smooth = (lo, hi, v) => {
+    const t = clamp((v - lo) / (hi - lo), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const clock = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const luma = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+  function validate(data, width, height) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > 32768 || height > 32768 || width * height > 40000000) {
+      throw new Error('Dimensiones de imagen no válidas o demasiado grandes.');
+    }
+    if (!data || data.length !== width * height * 4) {
+      throw new Error('Los píxeles recibidos no coinciden con la resolución.');
+    }
+  }
+
+  function compositeAt(data, i) {
+    const a = data[i + 3] / 255;
+    return [data[i] * a + 255 * (1 - a), data[i + 1] * a + 255 * (1 - a), data[i + 2] * a + 255 * (1 - a)];
+  }
+
+  function percentile(histogram, count, fraction) {
+    const target = Math.max(1, Math.ceil(count * fraction));
+    let sum = 0;
+    for (let i = 0; i < histogram.length; i++) {
+      sum += histogram[i];
+      if (sum >= target) return i;
+    }
+    return histogram.length - 1;
+  }
+
+  function normalizedSettings(settings) {
+    const s = settings || {};
+    const finite = (key, fallback, min, max) => clamp(Number.isFinite(Number(s[key])) ? Number(s[key]) : fallback, min, max);
+    return {
+      profile: ['auto', 'color', 'gray', 'bw'].includes(s.profile) ? s.profile : 'auto',
+      illumination: finite('illumination', 62, 0, 100),
+      glare: finite('glare', 18, 0, 100),
+      moire: finite('moire', 24, 0, 100),
+      denoise: finite('denoise', 14, 0, 100),
+      contrast: finite('contrast', 8, -40, 80),
+      brightness: finite('brightness', 0, -30, 30),
+      sharpness: finite('sharpness', 14, 0, 100),
+      saturation: finite('saturation', 100, 0, 150)
+    };
+  }
+
+  /** A sampled description, never an assertion that white pixels are glare. */
+  function analyze(data, width, height) {
+    validate(data, width, height);
+    const histogram = new Uint32Array(256);
+    const stride = Math.max(1, Math.ceil(Math.sqrt(width * height / 120000)));
+    const tileX = 8, tileY = 8;
+    const cells = new Uint32Array(tileX * tileY * 64);
+    const counts = new Uint32Array(tileX * tileY);
+    let count = 0, sum = 0, chromaSum = 0, brightNeutral = 0, dark = 0, clipped = 0, edgeSum = 0, edgeCount = 0;
+    const edgeStep = Math.max(1, Math.round(Math.min(width, height) / 1000));
+    for (let y = 0; y < height; y += stride) {
+      for (let x = 0; x < width; x += stride) {
+        const i = (y * width + x) * 4;
+        const rgb = compositeAt(data, i);
+        const lum = byte(luma(rgb[0], rgb[1], rgb[2]));
+        const chroma = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
+        histogram[lum]++;
+        sum += lum; chromaSum += chroma; count++;
+        if (lum > 175 && chroma < 28) brightNeutral++;
+        if (lum < 64) dark++;
+        if (rgb[0] >= 253 && rgb[1] >= 253 && rgb[2] >= 253) clipped++;
+        const tile = Math.min(tileY - 1, Math.floor(y * tileY / height)) * tileX + Math.min(tileX - 1, Math.floor(x * tileX / width));
+        cells[tile * 64 + (lum >> 2)]++; counts[tile]++;
+        if (x + edgeStep < width) {
+          const next = compositeAt(data, i + edgeStep * 4);
+          edgeSum += Math.abs(lum - luma(next[0], next[1], next[2])); edgeCount++;
+        }
+        if (y + edgeStep < height) {
+          const next = compositeAt(data, i + edgeStep * width * 4);
+          edgeSum += Math.abs(lum - luma(next[0], next[1], next[2])); edgeCount++;
+        }
+      }
+    }
+    const backgrounds = [];
+    for (let i = 0; i < counts.length; i++) {
+      if (!counts[i]) continue;
+      const q = percentile(cells.subarray(i * 64, (i + 1) * 64), counts[i], 0.88) * 4 + 1.5;
+      if (q > 90) backgrounds.push(q);
+    }
+    backgrounds.sort((a, b) => a - b);
+    const gridP = p => backgrounds.length ? backgrounds[Math.min(backgrounds.length - 1, Math.floor(backgrounds.length * p))] : 0;
+    return {
+      width, height, sampledPixels: count,
+      meanLuma: sum / count,
+      p02: percentile(histogram, count, 0.02),
+      p10: percentile(histogram, count, 0.10),
+      p50: percentile(histogram, count, 0.50),
+      p90: percentile(histogram, count, 0.90),
+      p98: percentile(histogram, count, 0.98),
+      darkFraction: dark / count,
+      clippedFraction: clipped / count,
+      brightNeutralFraction: brightNeutral / count,
+      colorfulness: chromaSum / count,
+      edgeScore: edgeCount ? edgeSum / edgeCount : 0,
+      illuminationSpread: gridP(0.85) - gridP(0.15),
+      histogram: Array.from(histogram)
+    };
+  }
+
+  /** Starting values, fitted heuristically to this image; not trained models. */
+  function defaults(analysis, profile) {
+    const a = analysis || {};
+    const p = ['auto', 'color', 'gray', 'bw'].includes(profile) ? profile : 'auto';
+    const spread = Number.isFinite(a.illuminationSpread) ? a.illuminationSpread : 30;
+    const color = Number.isFinite(a.colorfulness) ? a.colorfulness : 0;
+    const s = {
+      profile: p,
+      illumination: Math.round(clamp(48 + spread * 0.42, 48, 82)),
+      glare: 18,
+      moire: 24,
+      denoise: 14,
+      contrast: 8,
+      brightness: 0,
+      sharpness: 14,
+      saturation: 100
+    };
+    if (p === 'color') {
+      s.illumination = Math.round(s.illumination * 0.58);
+      s.glare = 8; s.contrast = 3; s.sharpness = 10;
+    } else if (p === 'gray') {
+      s.saturation = 0; s.illumination = Math.min(86, s.illumination + 7); s.contrast = 10;
+    } else if (p === 'bw') {
+      s.saturation = 0; s.illumination = Math.min(90, s.illumination + 12);
+      s.glare = 10; s.contrast = 0; s.sharpness = 0; s.moire = 15;
+    } else if (color > 36) {
+      // Color-rich pages may contain figures or photos. Keep more tonal range.
+      s.illumination = Math.round(s.illumination * 0.72);
+      s.glare = 10; s.contrast = 4;
+    }
+    if (Number.isFinite(a.p98) && a.p98 < 90) {
+      // Almost no plausible paper background: avoid converting a dark subject
+      // to fake white paper. The user can crop or tune it deliberately.
+      s.illumination = Math.min(s.illumination, 25);
+      s.glare = 0;
+    }
+    return s;
+  }
+
+  function backgroundGrid(luminance, width, height) {
+    const cell = Math.max(12, Math.round(Math.min(width, height) / 18), Math.ceil(Math.max(width, height) / 128));
+    const cols = Math.max(1, Math.ceil(width / cell));
+    const rows = Math.max(1, Math.ceil(height / cell));
+    const histograms = new Uint32Array(cols * rows * 64);
+    const counts = new Uint32Array(cols * rows);
+    const stride = Math.max(1, Math.floor(Math.sqrt(width * height / 450000)));
+    for (let y = 0; y < height; y += stride) {
+      const gy = Math.min(rows - 1, Math.floor(y / cell));
+      for (let x = 0; x < width; x += stride) {
+        const tile = gy * cols + Math.min(cols - 1, Math.floor(x / cell));
+        histograms[tile * 64 + (luminance[y * width + x] >> 2)]++;
+        counts[tile]++;
+      }
+    }
+    let values = new Float32Array(cols * rows);
+    for (let i = 0; i < values.length; i++) {
+      values[i] = counts[i] ? Math.min(255, percentile(histograms.subarray(i * 64, (i + 1) * 64), counts[i], 0.88) * 4 + 1.5) : 255;
+    }
+    // Smoothing the tiny field avoids visible tile boundaries and avoids using
+    // character edges as an illumination field.
+    for (let pass = 0; pass < 2; pass++) {
+      const smoothed = new Float32Array(values.length);
+      for (let gy = 0; gy < rows; gy++) {
+        for (let gx = 0; gx < cols; gx++) {
+          let sum = 0, weightSum = 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            const yy = clamp(gy + dy, 0, rows - 1);
+            for (let dx = -1; dx <= 1; dx++) {
+              const xx = clamp(gx + dx, 0, cols - 1);
+              const weight = (dx === 0 ? 2 : 1) * (dy === 0 ? 2 : 1);
+              sum += values[yy * cols + xx] * weight; weightSum += weight;
+            }
+          }
+          smoothed[gy * cols + gx] = sum / weightSum;
+        }
+      }
+      values = smoothed;
+    }
+    const x0 = new Uint32Array(width), x1 = new Uint32Array(width), xf = new Float32Array(width);
+    const y0 = new Uint32Array(height), y1 = new Uint32Array(height), yf = new Float32Array(height);
+    for (let x = 0; x < width; x++) {
+      const gx = clamp(x / cell - 0.5, 0, cols - 1);
+      x0[x] = Math.floor(gx); x1[x] = Math.min(cols - 1, x0[x] + 1); xf[x] = gx - x0[x];
+    }
+    for (let y = 0; y < height; y++) {
+      const gy = clamp(y / cell - 0.5, 0, rows - 1);
+      y0[y] = Math.floor(gy) * cols; y1[y] = Math.min(rows - 1, Math.floor(gy) + 1) * cols; yf[y] = gy - Math.floor(gy);
+    }
+    return {values, cols, rows, cell, x0, x1, xf, y0, y1, yf};
+  }
+
+  function smoothLuma(src, width, height, radius, denoise, moire) {
+    if (denoise <= 0 && moire <= 0) return src;
+    const dst = new Uint8Array(src.length);
+    const noiseAmount = denoise / 100 * 0.62;
+    const moireAmount = moire / 100 * 0.38;
+    for (let y = 0; y < height; y++) {
+      const top = Math.max(0, y - radius) * width;
+      const bottom = Math.min(height - 1, y + radius) * width;
+      const row = y * width;
+      for (let x = 0; x < width; x++) {
+        const k = row + x, v = src[k];
+        const n0 = src[row + Math.max(0, x - radius)];
+        const n1 = src[row + Math.min(width - 1, x + radius)];
+        const n2 = src[top + x], n3 = src[bottom + x];
+        let total = v * 2, weights = 2, limited = v * 4;
+        const add = q => {
+          const d = q - v;
+          const weight = 1 / (1 + d * d / 196);
+          total += q * weight; weights += weight;
+          limited += v + clamp(d, -28, 28);
+        };
+        add(n0); add(n1); add(n2); add(n3);
+        const cleaned = v + noiseAmount * (total / weights - v);
+        dst[k] = byte(cleaned + moireAmount * (limited / 8 - v));
+      }
+    }
+    return dst;
+  }
+
+  /** Adaptive B/W, O(width*height) time and O(width) additional workspace. */
+  function adaptiveBinary(src, width, height) {
+    const radius = Math.max(3, Math.round(Math.min(width, height) * 0.016));
+    const sums = new Float64Array(width), squares = new Float64Array(width);
+    const out = new Uint8Array(src.length);
+    const addRow = (y, sign) => {
+      const row = y * width;
+      for (let x = 0; x < width; x++) {
+        const v = src[row + x];
+        sums[x] += v * sign; squares[x] += v * v * sign;
+      }
+    };
+    for (let y = 0; y <= Math.min(height - 1, radius); y++) addRow(y, 1);
+    for (let y = 0; y < height; y++) {
+      if (y > 0) {
+        if (y - radius - 1 >= 0) addRow(y - radius - 1, -1);
+        if (y + radius < height) addRow(y + radius, 1);
+      }
+      const rowCount = Math.min(height - 1, y + radius) - Math.max(0, y - radius) + 1;
+      let sum = 0, square = 0;
+      for (let x = 0; x <= Math.min(width - 1, radius); x++) {sum += sums[x]; square += squares[x];}
+      for (let x = 0; x < width; x++) {
+        if (x > 0) {
+          if (x - radius - 1 >= 0) {sum -= sums[x - radius - 1]; square -= squares[x - radius - 1];}
+          if (x + radius < width) {sum += sums[x + radius]; square += squares[x + radius];}
+        }
+        const columnCount = Math.min(width - 1, x + radius) - Math.max(0, x - radius) + 1;
+        const count = rowCount * columnCount;
+        const mean = sum / count;
+        const std = Math.sqrt(Math.max(0, square / count - mean * mean));
+        // A moderate offset preserves more faint strokes than a hard global
+        // threshold. There is no threshold that preserves all faint ink while
+        // also eliminating arbitrary paper texture or photographic content.
+        const threshold = mean - clamp(5 + std * 0.14, 6, 18);
+        const value = src[y * width + x];
+        out[y * width + x] = value < threshold || value < 48 ? 0 : 255;
+      }
+    }
+    return out;
+  }
+
+  function process(data, width, height, requestedSettings, onProgress) {
+    validate(data, width, height);
+    const start = clock();
+    const progress = (fraction, label) => {if (typeof onProgress === 'function') onProgress(fraction, label);};
+    const settings = normalizedSettings(requestedSettings);
+    const inputAnalysis = analyze(data, width, height);
+    progress(0.08, 'Analizando luz y tonos');
+    const count = width * height;
+    const sourceLuma = new Uint8Array(count);
+    for (let k = 0, i = 0; k < count; k++, i += 4) {
+      const a = data[i + 3] / 255;
+      sourceLuma[k] = byte(luma(data[i], data[i + 1], data[i + 2]) * a + 255 * (1 - a));
+    }
+    const radius = clamp(Math.round(Math.min(width, height) / 1000), 1, 3);
+    const smoothed = smoothLuma(sourceLuma, width, height, radius, settings.denoise, settings.moire);
+    progress(0.24, 'Suavizando interferencias');
+    const background = backgroundGrid(sourceLuma, width, height);
+    const toned = new Uint8Array(count);
+    const lightAmount = settings.illumination / 100;
+    const glareAmount = settings.glare / 100;
+    const contrastFactor = Math.pow(2, settings.contrast / 90);
+    const blackAnchor = Math.min(18, Math.max(0, inputAnalysis.p02 - 4));
+    const targetWhite = settings.profile === 'color' ? 249 : 247;
+    for (let y = 0; y < height; y++) {
+      const row = y * width, top = background.y0[y], bottom = background.y1[y], ty = background.yf[y];
+      for (let x = 0; x < width; x++) {
+        const k = row + x, tx = background.xf[x], x0 = background.x0[x], x1 = background.x1[x];
+        const topValue = background.values[top + x0] * (1 - tx) + background.values[top + x1] * tx;
+        const bottomValue = background.values[bottom + x0] * (1 - tx) + background.values[bottom + x1] * tx;
+        const local = topValue * (1 - ty) + bottomValue * ty;
+        const surfaceWeight = smooth(60, 145, local);
+        const rgbaIndex = k * 4;
+        const chroma = (Math.max(data[rgbaIndex], data[rgbaIndex + 1], data[rgbaIndex + 2]) - Math.min(data[rgbaIndex], data[rgbaIndex + 1], data[rgbaIndex + 2])) * data[rgbaIndex + 3] / 255;
+        // Saturated ink and colored figures are not dim paper. In the color
+        // preserving modes, reduce automatic photometric changes in those
+        // samples. This is a practical safeguard, not color calibration.
+        const guardStrength = settings.profile === 'color' ? 0.99 : settings.profile === 'auto' ? 0.94 : 0;
+        const photometricWeight = 1 - guardStrength * smooth(18, 84, chroma);
+        let v = smoothed[k];
+        const normalized = clamp((v - blackAnchor) * targetWhite / Math.max(40, local - blackAnchor), 0, 255);
+        // Limit total gain; very dark camera surrounds are not paper.
+        const normalizedLimited = Math.min(normalized, v * 1.85 + 4);
+        v += lightAmount * surfaceWeight * photometricWeight * (normalizedLimited - v);
+        // White-anchored local contrast for existing information. Fully clipped
+        // white remains white, without synthetic strokes or an invented mask.
+        const highlightWeight = smooth(145, 230, local) * surfaceWeight;
+        const veiledContrast = targetWhite - (targetWhite - v) * (1 + 0.58 * glareAmount * highlightWeight);
+        v += smooth(24, 120, v) * photometricWeight * (veiledContrast - v);
+        v += ((v - 176) * contrastFactor + 176 - v) * photometricWeight + settings.brightness;
+        toned[k] = byte(v);
+      }
+    }
+    progress(0.58, 'Equilibrando el fondo');
+    const binary = settings.profile === 'bw' ? adaptiveBinary(toned, width, height) : null;
+    const output = new Uint8ClampedArray(data.length);
+    const mono = settings.profile === 'gray' || settings.profile === 'bw' || settings.saturation === 0;
+    const sharpAmount = settings.sharpness / 100 * 1.3;
+    const sat = settings.saturation / 100;
+    const chromaSmooth = settings.moire / 100 * 0.78;
+    const exactColorPass = !mono && settings.illumination === 0 && settings.glare === 0 && settings.moire === 0 && settings.denoise === 0 && settings.contrast === 0 && settings.brightness === 0 && settings.sharpness === 0 && settings.saturation === 100;
+    for (let y = 0; y < height; y++) {
+      const row = y * width, top = Math.max(0, y - radius) * width, bottom = Math.min(height - 1, y + radius) * width;
+      for (let x = 0; x < width; x++) {
+        const k = row + x, i = k * 4;
+        let v = binary ? binary[k] : toned[k];
+        const left = row + Math.max(0, x - radius), right = row + Math.min(width - 1, x + radius), up = top + x, down = bottom + x;
+        if (!binary && sharpAmount > 0) {
+          const n0 = toned[left], n1 = toned[right], n2 = toned[up], n3 = toned[down];
+          const blur = (v * 4 + n0 + n1 + n2 + n3) / 8;
+          const detail = v - blur;
+          if (Math.abs(detail) > 1.4) {
+            v = clamp(v + sharpAmount * clamp(detail, -18, 18), Math.min(v, n0, n1, n2, n3), Math.max(v, n0, n1, n2, n3));
+          }
+        }
+        if (mono) {
+          output[i] = output[i + 1] = output[i + 2] = byte(v);
+        } else {
+          const rgb = compositeAt(data, i);
+          if (exactColorPass) {
+            output[i] = byte(rgb[0]); output[i + 1] = byte(rgb[1]); output[i + 2] = byte(rgb[2]);
+          } else {
+            const originalY = luma(rgb[0], rgb[1], rgb[2]);
+            let cr = rgb[0] - originalY, cg = rgb[1] - originalY, cb = rgb[2] - originalY;
+            if (chromaSmooth > 0) {
+              let sr = cr * 4, sg = cg * 4, sb = cb * 4, weights = 4;
+              const addChroma = neighbor => {
+                const j = neighbor * 4;
+                const a = data[j + 3] / 255;
+                const r = data[j] * a + 255 * (1 - a), g = data[j + 1] * a + 255 * (1 - a), b = data[j + 2] * a + 255 * (1 - a);
+                const yy = luma(r, g, b);
+                // Preserve color boundaries where luminance has a strong edge.
+                const weight = 1 / (1 + (yy - originalY) * (yy - originalY) / 900);
+                sr += (r - yy) * weight; sg += (g - yy) * weight; sb += (b - yy) * weight; weights += weight;
+              };
+              addChroma(left); addChroma(right); addChroma(up); addChroma(down);
+              cr += chromaSmooth * (sr / weights - cr);
+              cg += chromaSmooth * (sg / weights - cg);
+              cb += chromaSmooth * (sb / weights - cb);
+            }
+            const chromaGain = clamp(Math.sqrt((v + 12) / (originalY + 12)), 0.65, 1.2) * sat;
+            output[i] = byte(v + cr * chromaGain);
+            output[i + 1] = byte(v + cg * chromaGain);
+            output[i + 2] = byte(v + cb * chromaGain);
+          }
+        }
+        output[i + 3] = 255;
+      }
+    }
+    progress(0.92, 'Preparando el resultado');
+    const analysis = analyze(output, width, height);
+    const stats = {
+      version: VERSION,
+      elapsedMs: Math.round((clock() - start) * 10) / 10,
+      width, height, pixelCount: count,
+      scaledRadius: radius,
+      backgroundCellPx: background.cell,
+      inputMeanLuma: inputAnalysis.meanLuma,
+      outputMeanLuma: analysis.meanLuma,
+      inputClippedFraction: inputAnalysis.clippedFraction,
+      outputClippedFraction: analysis.clippedFraction,
+      inputIlluminationSpread: inputAnalysis.illuminationSpread,
+      outputIlluminationSpread: analysis.illuminationSpread,
+      settings: Object.assign({}, settings),
+      note: 'La luz, el suavizado y el contraste son ajustes estimados; no reconstruyen información ausente.'
+    };
+    progress(1, 'Listo');
+    return {data: output, analysis, inputAnalysis, stats};
+  }
+
+  scope.ScanEngine = Object.freeze({VERSION, analyze, defaults, process, normalizedSettings});
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
+<script id="geometrySource">/* Clarodoc geometry, dependency-free. Pixel coordinates are inclusive, ordered
+ * clockwise: top-left, top-right, bottom-right, bottom-left. Detection is a
+ * conservative proposal, never a claim that the paper has been identified. */
+(function (root) {
+  'use strict';
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const cross = (a, b, c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  function signedArea(p) { let a=0; for(let i=0;i<p.length;i++){const j=(i+1)%p.length;a+=p[i].x*p[j].y-p[j].x*p[i].y;} return a/2; }
+  function frame(w,h) { return [{x:0,y:0},{x:w-1,y:0},{x:w-1,y:h-1},{x:0,y:h-1}]; }
+  function validateQuad(points,w,h) {
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<2||h<2) return {valid:false,reason:'La imagen debe medir al menos 2 × 2 píxeles.',area:0};
+    if(!Array.isArray(points)||points.length!==4) return {valid:false,reason:'Se necesitan cuatro esquinas.',area:0};
+    for(const p of points) if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>w-1||p.y>h-1) return {valid:false,reason:'Las cuatro esquinas deben quedar dentro de la foto.',area:0};
+    const area=signedArea(points), minArea=Math.min((w-1)*(h-1),Math.max(4,w*h*0.001));
+    if(area<minArea) return {valid:false,reason:'El recorte es demasiado pequeño o las esquinas están cruzadas.',area:Math.abs(area)};
+    for(let i=0;i<4;i++) {
+      const a=points[i],b=points[(i+1)%4],c=points[(i+2)%4];
+      if(distance(a,b)<0.9||cross(a,b,c)<Math.max(0.01,area*0.00001)) return {valid:false,reason:'Las esquinas deben formar un cuadrilátero sin cruces ni lados aplastados.',area};
+    }
+    return {valid:true,reason:'Recorte válido.',area};
+  }
+  function checkPixels(data,w,h) {
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<2||h<2||!data||data.length!==w*h*4) throw new Error('Dimensiones de imagen no válidas.');
+  }
+  function warp(rgba,w,h,points,maxPixels=8000000) {
+    checkPixels(rgba,w,h);
+    const valid=validateQuad(points,w,h); if(!valid.valid) throw new Error(valid.reason);
+    const limit=Number.isFinite(maxPixels)?clamp(Math.floor(maxPixels),4,16000000):8000000;
+    let ow=Math.max(2,Math.round(Math.max(distance(points[0],points[1]),distance(points[3],points[2])))+1);
+    let oh=Math.max(2,Math.round(Math.max(distance(points[0],points[3]),distance(points[1],points[2])))+1);
+    const ratio=Math.min(1,Math.sqrt(limit/(ow*oh)),8192/Math.max(ow,oh));
+    ow=Math.max(2,Math.floor(ow*ratio));oh=Math.max(2,Math.floor(oh*ratio));
+    while(ow*oh>limit) { if(ow>=oh) ow--; else oh--; }
+    const [p0,p1,p2,p3]=points;
+    const dx1=p1.x-p2.x,dx2=p3.x-p2.x,dx3=p0.x-p1.x+p2.x-p3.x;
+    const dy1=p1.y-p2.y,dy2=p3.y-p2.y,dy3=p0.y-p1.y+p2.y-p3.y;
+    let g=0,k=0;
+    if(Math.abs(dx3)+Math.abs(dy3)>1e-9) {
+      const den=dx1*dy2-dx2*dy1;
+      if(Math.abs(den)<1e-10) throw new Error('No se puede enderezar un recorte degenerado.');
+      g=(dx3*dy2-dx2*dy3)/den;k=(dx1*dy3-dx3*dy1)/den;
+    }
+    const a=p1.x-p0.x+g*p1.x,b=p3.x-p0.x+k*p3.x,c=p0.x;
+    const d=p1.y-p0.y+g*p1.y,e=p3.y-p0.y+k*p3.y,f=p0.y;
+    // A valid convex quadrilateral has no projective horizon inside its domain.
+    if(Math.min(1,1+g,1+k,1+g+k)<=1e-8) throw new Error('La perspectiva es demasiado extrema. Ajusta las esquinas.');
+    const out=new Uint8ClampedArray(ow*oh*4),du=1/(ow-1),dv=1/(oh-1);
+    for(let y=0;y<oh;y++) {
+      const v=y*dv,bv=b*v+c,ev=e*v+f,kv=k*v+1;
+      for(let x=0;x<ow;x++) {
+        const u=x*du,den=g*u+kv;
+        const sx=clamp((a*u+bv)/den,0,w-1),sy=clamp((d*u+ev)/den,0,h-1);
+        const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(ix+1,w-1),jy=Math.min(iy+1,h-1);
+        const fx=sx-ix,fy=sy-iy,q0=(1-fx)*(1-fy),q1=fx*(1-fy),q2=(1-fx)*fy,q3=fx*fy;
+        const i0=(iy*w+ix)*4,i1=(iy*w+jx)*4,i2=(jy*w+ix)*4,i3=(jy*w+jx)*4,o=(y*ow+x)*4;
+        if(rgba[i0+3]===255&&rgba[i1+3]===255&&rgba[i2+3]===255&&rgba[i3+3]===255) {
+          for(let ch=0;ch<3;ch++) out[o+ch]=rgba[i0+ch]*q0+rgba[i1+ch]*q1+rgba[i2+ch]*q2+rgba[i3+ch]*q3;
+        } else {
+          const aq0=q0*rgba[i0+3]/255,aq1=q1*rgba[i1+3]/255,aq2=q2*rgba[i2+3]/255,aq3=q3*rgba[i3+3]/255;
+          const white=255*(1-aq0-aq1-aq2-aq3);
+          for(let ch=0;ch<3;ch++) out[o+ch]=rgba[i0+ch]*aq0+rgba[i1+ch]*aq1+rgba[i2+ch]*aq2+rgba[i3+ch]*aq3+white;
+        }
+        out[o+3]=255;
+      }
+    }
+    return {data:out,width:ow,height:oh};
+  }
+  function rotate(rgba,w,h,quarterTurns=1) {
+    checkPixels(rgba,w,h);
+    const n=((Math.round(quarterTurns)%4)+4)%4,ow=n%2?h:w,oh=n%2?w:h,out=new Uint8ClampedArray(rgba.length);
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      let dx=x,dy=y;
+      if(n===1){dx=h-1-y;dy=x;}else if(n===2){dx=w-1-x;dy=h-1-y;}else if(n===3){dx=y;dy=w-1-x;}
+      const i=(y*w+x)*4,o=(dy*ow+dx)*4,alpha=rgba[i+3]/255;
+      out[o]=rgba[i]*alpha+255*(1-alpha);out[o+1]=rgba[i+1]*alpha+255*(1-alpha);out[o+2]=rgba[i+2]*alpha+255*(1-alpha);out[o+3]=255;
+    }
+    return {data:out,width:ow,height:oh};
+  }
+  function hull(points) {
+    points.sort((a,b)=>a.x-b.x||a.y-b.y);
+    const low=[],high=[];
+    for(const p of points){while(low.length>=2&&cross(low[low.length-2],low[low.length-1],p)<=0)low.pop();low.push(p);}
+    for(let i=points.length-1;i>=0;i--){const p=points[i];while(high.length>=2&&cross(high[high.length-2],high[high.length-1],p)<=0)high.pop();high.push(p);}
+    low.pop();high.pop();return low.concat(high);
+  }
+  function fourCorners(poly) {
+    const q=poly.map(p=>({x:p.x,y:p.y}));
+    while(q.length>4){let at=-1,best=Infinity;for(let i=0;i<q.length;i++){const c=Math.abs(cross(q[(i+q.length-1)%q.length],q[i],q[(i+1)%q.length]));if(c<best){best=c;at=i;}}q.splice(at,1);}
+    if(q.length!==4)return null;
+    if(signedArea(q)<0)q.reverse();
+    let first=0;for(let i=1;i<4;i++)if(q[i].x+q[i].y<q[first].x+q[first].y)first=i;
+    return q.slice(first).concat(q.slice(0,first));
+  }
+  function suggestQuad(rgba,w,h) {
+    checkPixels(rgba,w,h);
+    const fallback={points:frame(w,h),confidence:0,reason:'No se encontró un borde claro con suficiente confianza. Ajusta las cuatro esquinas.'};
+    const scale=Math.min(1,700/Math.max(w,h)),sw=Math.max(2,Math.round(w*scale)),sh=Math.max(2,Math.round(h*scale)),n=sw*sh;
+    const luma=new Uint8Array(n),hist=new Uint32Array(256);
+    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+      const sx=Math.round(x*(w-1)/(sw-1)),sy=Math.round(y*(h-1)/(sh-1)),i=(sy*w+sx)*4;
+      const al=rgba[i+3]/255,v=Math.round((.2126*rgba[i]+.7152*rgba[i+1]+.0722*rgba[i+2])*al+255*(1-al));
+      luma[y*sw+x]=v;hist[v]++;
+    }
+    const percentile=p=>{let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=p*n)return i;}return 255;};
+    const p10=percentile(.1),p90=percentile(.9);if(p90-p10<35||p90<105)return fallback;
+    let total=0;for(let i=0;i<256;i++)total+=i*hist[i];
+    let acc=0,weight=0,bestVariance=-1,otsu=128;
+    for(let i=0;i<255;i++){weight+=hist[i];acc+=i*hist[i];if(!weight||weight===n)continue;const diff=acc/weight-(total-acc)/(n-weight),variance=weight*(n-weight)*diff*diff;if(variance>bestVariance){bestVariance=variance;otsu=i;}}
+    const thresholds=[clamp(otsu+1,60,p90-12),clamp(Math.round(p90*.72),60,p90-12)];
+    let best=null;
+    const sample=(x,y)=>luma[clamp(Math.round(y),0,sh-1)*sw+clamp(Math.round(x),0,sw-1)];
+    for(const threshold of thresholds) {
+      const visited=new Uint8Array(n),queue=new Int32Array(n);
+      for(let start=0;start<n;start++) {
+        if(visited[start]||luma[start]<threshold)continue;
+        let head=0,tail=1,xmin=sw,ymin=sh,xmax=0,ymax=0;queue[0]=start;visited[start]=1;
+        while(head<tail){const idx=queue[head++],x=idx%sw,y=(idx/sw)|0;xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);
+          if(x>0&&!visited[idx-1]&&luma[idx-1]>=threshold){visited[idx-1]=1;queue[tail++]=idx-1;}
+          if(x<sw-1&&!visited[idx+1]&&luma[idx+1]>=threshold){visited[idx+1]=1;queue[tail++]=idx+1;}
+          if(y>0&&!visited[idx-sw]&&luma[idx-sw]>=threshold){visited[idx-sw]=1;queue[tail++]=idx-sw;}
+          if(y<sh-1&&!visited[idx+sw]&&luma[idx+sw]>=threshold){visited[idx+sw]=1;queue[tail++]=idx+sw;}
+        }
+        if(tail<n*.08||tail>n*.96||xmax-xmin<sw*.15||ymax-ymin<sh*.15)continue;
+        const mins=new Int32Array(sh).fill(sw),maxs=new Int32Array(sh).fill(-1);
+        for(let i=0;i<tail;i++){const idx=queue[i],x=idx%sw,y=(idx/sw)|0;mins[y]=Math.min(mins[y],x);maxs[y]=Math.max(maxs[y],x);}
+        const boundary=[];for(let y=ymin;y<=ymax;y++)if(maxs[y]>=0){boundary.push({x:mins[y],y});if(maxs[y]!==mins[y])boundary.push({x:maxs[y],y});}
+        const polygon=hull(boundary),quad=fourCorners(polygon);if(!quad||!validateQuad(quad,sw,sh).valid)continue;
+        const ha=Math.abs(signedArea(polygon)),qa=signedArea(quad),shape=qa/ha,fill=clamp(tail/qa,0,1),fraction=qa/n;
+        if(shape<.86||fill<.65||fraction<.10||fraction>.96)continue;
+        let minAngle=1;for(let i=0;i<4;i++){const a=quad[(i+3)%4],b=quad[i],c=quad[(i+1)%4];minAngle=Math.min(minAngle,1-Math.abs(((a.x-b.x)*(c.x-b.x)+(a.y-b.y)*(c.y-b.y))/(distance(a,b)*distance(c,b))));}
+        if(minAngle<.10)continue;
+        const edgeContrast=[],offset=Math.max(2,Math.min(xmax-xmin,ymax-ymin)*.018);
+        for(let i=0;i<4;i++){const a=quad[i],b=quad[(i+1)%4],len=distance(a,b),nx=-(b.y-a.y)/len,ny=(b.x-a.x)/len;let sum=0;
+          for(let j=1;j<=12;j++){const t=.1+.8*j/13,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;sum+=sample(x+nx*offset,y+ny*offset)-sample(x-nx*offset,y-ny*offset);}edgeContrast.push(sum/12);
+        }
+        const contrastSorted=edgeContrast.slice().sort((a,b)=>a-b),median=(contrastSorted[1]+contrastSorted[2])/2;
+        const strong=edgeContrast.filter(v=>v>12).length;
+        const borderSides=(xmin<=1?1:0)+(ymin<=1?1:0)+(xmax>=sw-2?1:0)+(ymax>=sh-2?1:0);
+        if(strong<3||median<20||borderSides>1)continue;
+        const confidence=clamp(.23*shape+.20*fill+.26*clamp((median-8)/80,0,1)+.16*clamp(minAngle/.6,0,1)+.15*Math.min(1,fraction/.25)-borderSides*.16,0,.96);
+        if(confidence<.72)continue;
+        if(!best||confidence>best.confidence)best={points:quad.map(p=>({x:p.x*(w-1)/(sw-1),y:p.y*(h-1)/(sh-1)})),confidence,reason:'Se propuso el contorno de una zona clara. Comprueba que incluya todo el documento antes de aplicar.'};
+      }
+    }
+    return best||fallback;
+  }
+  root.ScanGeometry=Object.freeze({validateQuad,suggestQuad,warp,rotate});
+})(typeof self!=='undefined'?self:globalThis);
+</script>
+<script>/* LumaScan 2.0. Single-file, offline document photo enhancement.
+ * No networking, OCR, generative reconstruction or authenticity certification.
+ * Source raster is retained separately from edited geometry. */
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const qsa = selector => Array.from(document.querySelectorAll(selector));
+ const PARAMS = ['illumination','glare','moire','denoise','contrast','brightness','sharpness','saturation'];
+ const PROFILE_NAMES = {auto:'Pantalla',color:'Color suave',gray:'Grises',bw:'Blanco y negro'};
+ const PREVIEW_PIXELS = 1250000;
+ const FALLBACK_PIXELS = 1800000;
+ const state = {source:null,base:null,preview:null,filename:'documento',sourceSize:null,profile:'auto',settings:null,analysis:null,manual:false,view:'after',zoom:0,revision:0,resultRevision:-1,loadToken:0,locked:false,processing:false,geometryChanged:false,lastSuccess:null,lastFile:null,demo:false,exported:false,decodedReduction:false};
+ let renderTimer = 0, toastTimer = 0, dragDepth = 0;
+ function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+ function ctx(c){return c.getContext('2d',{willReadFrequently:true});}
+ function dimensions(w,h,maxPixels,maxSide=8192){const k=Math.min(1,Math.sqrt(maxPixels/(w*h)),maxSide/Math.max(w,h));return {width:Math.max(1,Math.floor(w*k)),height:Math.max(1,Math.floor(h*k))};}
+ function scaledCanvas(source,maxPixels,maxSide=8192){const d=dimensions(source.width,source.height,maxPixels,maxSide);const c=canvas(d.width,d.height),g=ctx(c);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(source,0,0,c.width,c.height);return c;}
+ function raster(c){return ctx(c).getImageData(0,0,c.width,c.height).data;}
+ function paintData(target,data,w,h){target.width=w;target.height=h;ctx(target).putImageData(new ImageData(data,w,h),0,0);}
+ function abortError(){return new DOMException('Operación cancelada','AbortError');}
+ function toast(message,isError=false){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.toggle('error',isError);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,isError?6500:4200);}
+ function error(message){$('errorText').textContent=message;$('errorBanner').hidden=false;}
+ function clearError(){$('errorBanner').hidden=true;}
+ function setStatus(message,ready=false){$('statusText').textContent=message;$('status').classList.toggle('ready',ready);}
+ function busy(message,detail,progress=0){$('stage').setAttribute('aria-busy','true');$('busyBanner').hidden=false;$('busyText').textContent=message;$('busyDetail').textContent=detail||'Conservando el contenido de tu documento.';$('progressFill').style.width=`${Math.max(0,Math.min(100,progress*100))}%`;}
+ function stopBusy(){$('stage').setAttribute('aria-busy','false');$('busyBanner').hidden=true;}
+ function updateControls(){const loaded=!!state.base, ready=loaded&&state.resultRevision===state.revision&&!state.locked&&!state.processing;
+  qsa('.needs-image').forEach(b=>b.disabled=!loaded||state.locked);
+  qsa('.needs-result').forEach(b=>b.disabled=!ready);
+  $('cropBtn').disabled=!loaded||state.locked||state.processing||state.resultRevision!==state.revision;
+  qsa('[data-profile]').forEach(b=>{b.disabled=state.locked||!loaded;b.setAttribute('aria-pressed',String(b.dataset.profile===state.profile));});
+  qsa('[data-view]').forEach(b=>b.disabled=!loaded||state.locked);
+  PARAMS.forEach(k=>{$(k).disabled=!loaded||state.locked||((state.profile==='gray'||state.profile==='bw')&&k==='saturation');if(state.settings){$(k).value=state.settings[k];$(k+'Val').textContent=String(state.settings[k])+(k==='brightness'||k==='contrast'?'':' %');}});
+  qsa('[data-open-upload]').forEach(b=>b.disabled=state.locked);$('cameraBtn').disabled=state.locked;$('demoBtn').disabled=state.locked;
+  $('exportFormat').disabled=state.locked;$('paperSize').disabled=state.locked;
+  $('restoreFrame').hidden=!state.geometryChanged;$('restoreFrame').disabled=state.locked;
+  $('modeTag').textContent=state.manual?'Personalizada':'Automática';$('manualTag').textContent=state.manual?'Modificado':'Personalizar';
+  $('autoDescription').textContent=state.manual?'Has personalizado los valores. Puedes volver al ajuste automático en cualquier momento.':state.profile==='bw'?'Binarización local para texto impreso. Revisa trazos tenues, firmas y sellos antes de guardar.':'La luz, el contraste y la suavidad se ajustan al cargar. No necesitas configurar nada.';
+  $('exportHint').textContent=state.base?`${state.base.width.toLocaleString('es')} × ${state.base.height.toLocaleString('es')} px · ${$('exportFormat').value==='pdf'?'PDF de imagen, sin OCR':'Se guarda la versión mejorada'}`:'Se guardará la imagen mejorada.';
+ }
+ function invalidate(){clearTimeout(renderTimer);state.revision++;state.lastFile=null;state.exported=false;$('shareBtn').hidden=true;$('exportState').hidden=true;client.abort();state.processing=false;updateControls();return state.revision;}
+ function workerMain(){
+  self.onmessage=event=>{const {id,kind,payload}=event.data;try{let result;const data=payload.buffer?new Uint8ClampedArray(payload.buffer):null;
+    if(kind==='analyze'){const analysis=ScanEngine.analyze(data,payload.width,payload.height);result={analysis,settings:ScanEngine.defaults(analysis,payload.profile)};}
+    else if(kind==='process'){result=ScanEngine.process(data,payload.width,payload.height,payload.settings,(fraction,label)=>self.postMessage({id,progress:fraction,label}));}
+    else if(kind==='warp'){result=ScanGeometry.warp(data,payload.width,payload.height,payload.points,payload.maxPixels);}
+    else if(kind==='suggest'){result=ScanGeometry.suggestQuad(data,payload.width,payload.height);}
+    else throw new Error('Operación desconocida');
+    if(result.data){const buffer=result.data.buffer;result.data=undefined;result.buffer=buffer;self.postMessage({id,result},[buffer]);}else self.postMessage({id,result});
+   }catch(e){self.postMessage({id,error:e.message||'No se pudo procesar la imagen.'});}};
+ }
+ class EngineClient {
+  constructor(){this.worker=null;this.pending=null;this.serial=0;this.fallback=false;this.url=null;this.timer=0;try{const source=$('engineSource').textContent+'\n'+$('geometrySource').textContent+'\n('+workerMain.toString()+')();';this.url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));this.make();}catch(e){this.fallback=true;}}
+  make(){if(!this.url||typeof Worker==='undefined')throw new Error('Worker no disponible');this.worker=new Worker(this.url);this.worker.onmessage=e=>{const m=e.data,p=this.pending;if(!p||m.id!==p.id)return;if(m.progress!==undefined){if(p.progress)p.progress(m.progress,m.label);return;}this.pending=null;if(m.error)p.reject(new Error(m.error));else{if(m.result.buffer)m.result.data=new Uint8ClampedArray(m.result.buffer);p.resolve(m.result);}};this.worker.onerror=e=>{e.preventDefault();const p=this.pending;this.pending=null;if(this.worker)this.worker.terminate();this.worker=null;this.fallback=true;if(p)p.reject(new Error('El procesamiento en segundo plano no está disponible. Reintenta con el ajuste automático; se usará un modo ligero.'));};}
+  abort(){clearTimeout(this.timer);if(this.pending){const p=this.pending;this.pending=null;if(this.worker)this.worker.terminate();this.worker=null;p.reject(abortError());}}
+  run(kind,payload,progress){this.abort();const id=++this.serial;return new Promise((resolve,reject)=>{this.pending={id,resolve,reject,progress};if(!this.fallback){try{if(!this.worker)this.make();this.worker.postMessage({id,kind,payload},payload.buffer?[payload.buffer]:[]);return;}catch(e){this.fallback=true;if(this.worker)this.worker.terminate();this.worker=null;}}
+    this.timer=setTimeout(()=>{if(!this.pending||id!==this.pending.id)return;try{const a=new Uint8ClampedArray(payload.buffer);let result;if(kind==='analyze'){const analysis=ScanEngine.analyze(a,payload.width,payload.height);result={analysis,settings:ScanEngine.defaults(analysis,payload.profile)};}else if(kind==='process')result=ScanEngine.process(a,payload.width,payload.height,payload.settings,progress);else if(kind==='warp')result=ScanGeometry.warp(a,payload.width,payload.height,payload.points,payload.maxPixels);else result=ScanGeometry.suggestQuad(a,payload.width,payload.height);this.pending=null;resolve(result);}catch(e){this.pending=null;reject(e);}},25);
+   });}
+  close(){this.abort();if(this.worker)this.worker.terminate();if(this.url)URL.revokeObjectURL(this.url);}
+ }
+ const client = new EngineClient();
+ function workingLimit(){return client.fallback?FALLBACK_PIXELS:(navigator.deviceMemory&&navigator.deviceMemory<4?6000000:8000000);}
+ function payloadFor(c,extra={}){const a=raster(c);return {buffer:a.buffer,width:c.width,height:c.height,...extra};}
+ function refreshPreview(){state.preview=scaledCanvas(state.base,PREVIEW_PIXELS,2200);$('beforeCanvas').width=state.preview.width;$('beforeCanvas').height=state.preview.height;ctx($('beforeCanvas')).drawImage(state.preview,0,0);$('afterCanvas').width=state.preview.width;$('afterCanvas').height=state.preview.height;ctx($('afterCanvas')).drawImage(state.preview,0,0);$('emptyState').hidden=true;$('stage').classList.add('has-image');$('canvasScroll').hidden=false;state.lastSuccess=null;state.resultRevision=-1;state.zoom=0;fitCanvas();setView(state.view);}
+ function fitCanvas(){if(!state.preview)return;const scroll=$('canvasScroll'),pad=innerWidth<=760?34:52;const aw=Math.max(80,scroll.clientWidth-pad),ah=Math.max(80,scroll.clientHeight-pad);const naturalFit=Math.min(aw/state.preview.width,ah/state.preview.height,1);const scale=state.zoom>0?state.zoom:naturalFit;const w=Math.round(state.preview.width*scale),h=Math.round(state.preview.height*scale);$('imageWrap').style.width=w+'px';$('imageWrap').style.height=h+'px';$('imageWrap').style.marginTop=Math.max(0,(ah-h)/2)+'px';$('zoomValue').textContent=state.zoom===0?'Ajustar':`${Math.round(scale*100)} %`;}
+ function setView(view){state.view=view;qsa('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));$('beforeCanvas').hidden=view==='after';$('afterCanvas').hidden=view==='before';$('splitLine').hidden=view!=='split';$('beforeLabel').hidden=view==='after';$('afterLabel').hidden=view==='before';$('compareControl').hidden=view!=='split'||!state.base;const value=$('compareRange').value;$('beforeCanvas').style.clipPath=view==='split'?`inset(0 ${100-value}% 0 0)`:'none';$('splitLine').style.left=value+'%';}
+ function updateMetrics(result){const a=result.inputAnalysis||state.analysis;state.analysis=a;$('metaResolution').textContent=`${state.base.width.toLocaleString('es')} × ${state.base.height.toLocaleString('es')} px`;
+  const spread=a?.illuminationSpread||0;$('metaLighting').textContent=spread>45?'Variación marcada':spread>22?'Variación moderada':'Bastante uniforme';
+  $('metaAction').textContent=(state.manual?'Personalizado · ':'')+PROFILE_NAMES[state.profile];
+  $('fileName').textContent=state.filename+(state.demo?' · muestra sintética':'');$('viewTitle').textContent='Revisa los detalles';
+  let text='Si un reflejo ha borrado las letras, será necesario tomar otra foto. La app mejora el detalle que la cámara sí registró.';
+  if(state.profile==='bw')text='Blanco y negro puede perder tonos, resaltados o trazos tenues. Comprueba el original antes de guardar; no se reconoce texto.';
+  else if(a&&a.meanLuma<48)text='La foto es muy oscura. El ajuste puede ayudar, pero conviene repetir la captura si no se distinguen las letras.';
+  else if(a&&a.clippedFraction>.1)text='Hay zonas blancas al máximo de luz; pueden ser el fondo normal o una pérdida de detalle. Revisa las letras en esas zonas.';
+  if(state.decodedReduction)text+=` Para cuidar la memoria se trabaja a ${state.source.width.toLocaleString('es')} × ${state.source.height.toLocaleString('es')} px.`;
+  if(client.fallback)text+=' Este navegador usa el modo ligero; algunas operaciones pueden tardar.';
+  $('qualityText').textContent=text;
+  $('previewInfo').textContent=`Vista previa: ${state.preview.width} × ${state.preview.height} px · Descarga a resolución de trabajo`;
+ }
+ async function renderPreview(recomputeDefaults=false){if(!state.base)return;const rev=invalidate();state.processing=true;busy('Mejorando tu documento…','Equilibrando la luz y conservando los trazos.');updateControls();try{
+   if(!state.preview)refreshPreview();
+   if(recomputeDefaults||!state.settings){const r=await client.run('analyze',payloadFor(state.preview,{profile:state.profile}));if(rev!==state.revision)return;state.analysis=r.analysis;state.settings=r.settings;state.manual=false;updateControls();}
+   const r=await client.run('process',payloadFor(state.preview,{settings:{...state.settings,profile:state.profile}}),(p,label)=>{if(rev===state.revision)busy('Mejorando tu documento…',label||'Conservando el contenido de tu documento.',p);});
+   if(rev!==state.revision)return;paintData($('afterCanvas'),r.data,state.preview.width,state.preview.height);state.resultRevision=rev;state.lastSuccess={settings:{...state.settings},profile:state.profile,manual:state.manual,base:state.base};updateMetrics(r);setStatus('Mejora lista · revisa y descarga',true);
+  }catch(e){if(e.name!=='AbortError'&&rev===state.revision){error('No se pudo aplicar la mejora. '+e.message);setStatus('Reintenta con el ajuste automático');}}
+  finally{if(rev===state.revision){state.processing=false;stopBusy();updateControls();}}
+ }
+ async function readInfo(file){const b=await file.slice(0,1048576).arrayBuffer(),v=new DataView(b),u=new Uint8Array(b);let width=0,height=0,orientation=1;
+  if(u.length>24&&u[0]===137&&u[1]===80&&u[2]===78&&u[3]===71){width=v.getUint32(16);height=v.getUint32(20);}
+  else if(u.length>12&&u[0]===255&&u[1]===216){let p=2;while(p+4<u.length){if(u[p]!==255)break;while(u[p]===255)p++;const marker=u[p++];if(marker===217||marker===218)break;if(marker===1||(marker>=208&&marker<=215))continue;const len=v.getUint16(p);if(len<2||p+len>u.length)break;
+    if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker)&&len>=8){height=v.getUint16(p+3);width=v.getUint16(p+5);}
+    if(marker===225&&len>16&&u[p+2]===69&&u[p+3]===120&&u[p+4]===105&&u[p+5]===102){try{const t=p+8;const le=v.getUint16(t)===0x4949;const off=t+v.getUint32(t+4,le);const count=v.getUint16(off,le);for(let i=0;i<count;i++){const z=off+2+i*12;if(z+12>p+len)break;if(v.getUint16(z,le)===274){orientation=v.getUint16(z+8,le);break;}}}catch(e){orientation=1;}}
+    p+=len;}}
+  else if(u.length>30&&String.fromCharCode(...u.slice(0,4))==='RIFF'&&String.fromCharCode(...u.slice(8,12))==='WEBP'){const type=String.fromCharCode(...u.slice(12,16));if(type==='VP8X'){width=1+u[24]+(u[25]<<8)+(u[26]<<16);height=1+u[27]+(u[28]<<8)+(u[29]<<16);}else if(type==='VP8 '&&u[23]===157&&u[24]===1&&u[25]===42){width=v.getUint16(26,true)&16383;height=v.getUint16(28,true)&16383;}else if(type==='VP8L'&&u[20]===47){const z=v.getUint32(21,true);width=1+(z&16383);height=1+((z>>>14)&16383);}}
+  if(orientation>=5&&orientation<=8)[width,height]=[height,width];return {width,height,orientation};
+ }
+ async function decodeFile(file){if(file.size>40*1024*1024)throw new Error('La foto supera 40 MB. Usa una copia JPG o una resolución de cámara más baja.');if(!file.size)throw new Error('El archivo está vacío.');if((file.type&&!file.type.startsWith('image/'))||/\.pdf$/i.test(file.name||''))throw new Error('Carga una imagen JPG, PNG o WebP. La entrada de archivos PDF no está incluida.');
+  const info=await readInfo(file);if(info.width*info.height>100000000||Math.max(info.width,info.height)>32768)throw new Error('Esta fotografía es demasiado grande. Guarda una copia de hasta 100 megapíxeles antes de cargarla.');
+  const limit=workingLimit();let image=null,objectURL=null;try{
+   if(typeof createImageBitmap==='function'){try{const options={imageOrientation:'from-image',premultiplyAlpha:'default'};if(info.width&&info.height){const d=dimensions(info.width,info.height,limit);if(d.width!==info.width||d.height!==info.height){options.resizeWidth=d.width;options.resizeHeight=d.height;options.resizeQuality='high';}}image=await createImageBitmap(file,options);}catch(e){image=null;}}
+   if(!image){objectURL=URL.createObjectURL(file);image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('No se pudo abrir la imagen. Si es HEIC/HEIF, conviértela primero a JPG. También puede estar dañada.'));img.src=objectURL;});}
+   const w=image.width||image.naturalWidth,h=image.height||image.naturalHeight;if(w<2||h<2)throw new Error('La imagen necesita al menos 2 × 2 píxeles.');if(w*h>100000000||Math.max(w,h)>32768)throw new Error('La resolución excede el límite de seguridad de memoria. Usa una copia más pequeña.');
+   const d=dimensions(w,h,limit);const out=canvas(d.width,d.height),g=ctx(out);g.fillStyle='#fff';g.fillRect(0,0,d.width,d.height);g.imageSmoothingQuality='high';g.drawImage(image,0,0,d.width,d.height);
+   const sourceSize={width:info.width||w,height:info.height||h};return {canvas:out,sourceSize,reduced:sourceSize.width!==out.width||sourceSize.height!==out.height};
+  }finally{if(image&&typeof image.close==='function')image.close();if(objectURL)URL.revokeObjectURL(objectURL);}
+ }
+ async function loadFile(file){if(!file)return;if(state.locked)return;if(state.base&&state.resultRevision!==state.revision)cancelActive();const token=++state.loadToken;clearError();clearTimeout(renderTimer);client.abort();state.processing=false;state.locked=true;busy('Abriendo fotografía…','Preparando una copia de trabajo segura.');updateControls();try{
+   const decoded=await decodeFile(file);if(token!==state.loadToken)return;
+   state.source=decoded.canvas;state.base=state.source;state.sourceSize=decoded.sourceSize;state.filename=file.name||'fotografia';state.demo=false;state.decodedReduction=decoded.reduced;state.geometryChanged=false;state.profile='auto';state.manual=false;state.settings=null;state.view='after';refreshPreview();await renderPreview(true);
+   if(token===state.loadToken&&state.resultRevision===state.revision)toast(decoded.reduced?'Foto lista. Se ajustó su resolución para cuidar la memoria.':'Foto lista con mejora automática.');
+  }catch(e){if(e.name!=='AbortError'&&token===state.loadToken){error(e.message||'No se pudo abrir la foto.');setStatus(state.base?'La imagen anterior sigue disponible':'No se pudo abrir la foto',!!state.base);}}
+  finally{if(token===state.loadToken){state.locked=false;stopBusy();updateControls();}}
+ }
+ function makeDemo(){const c=canvas(1000,1400),g=ctx(c);g.fillStyle='#eeeff1';g.fillRect(0,0,1000,1400);g.fillStyle='#fff';g.fillRect(45,45,910,1310);g.fillStyle='#244476';g.font='bold 34px Arial';g.fillText('CUADERNO DE CAMPO',105,125);g.fillStyle='#456987';g.font='20px Arial';g.fillText('CIENCIAS NATURALES · REGISTRO DE OBSERVACIÓN',105,163);g.fillStyle='#7f91a5';g.fillRect(105,193,790,2);g.fillStyle='#262b34';g.font='23px Arial';g.fillText('Fecha: 11 de diciembre de 2026',105,245);g.fillText('Lugar: entorno de la escuela',105,282);g.font='bold 28px Arial';g.fillText('El agua en nuestro entorno',105,358);
+  const lines=['Durante la mañana se observa el suelo cerca del jardín.','La humedad cambia según la sombra de los árboles.','Cada grupo registra lo que ve y compara sus resultados.','','1. Describe el color y la textura del suelo.','2. Explica dónde hay más humedad y por qué.','3. Propón una acción para cuidar el agua.'];g.font='24px Arial';lines.forEach((line,i)=>g.fillText(line,105,410+i*44));g.fillStyle='#f9f1b2';g.fillRect(103,756,790,54);g.fillStyle='#424339';g.font='23px Arial';g.fillText('Recuerda: observar, anotar y compartir las ideas.',118,790);
+  const y=870;g.fillStyle='#e1eaf7';g.fillRect(105,y,790,49);g.strokeStyle='#b5c2d2';g.lineWidth=1.5;g.strokeRect(105,y,790,210);for(let r=1;r<4;r++){g.beginPath();g.moveTo(105,y+r*52.5);g.lineTo(895,y+r*52.5);g.stroke();}g.beginPath();g.moveTo(520,y);g.lineTo(520,y+210);g.stroke();g.fillStyle='#33455e';g.font='bold 22px Arial';g.fillText('Zona observada',120,y+33);g.fillText('Humedad del suelo',540,y+33);g.font='22px Arial';[['Bajo los árboles','Alta'],['Cerca del camino','Media'],['Zona descubierta','Baja']].forEach((v,i)=>{g.fillText(v[0],120,y+86+i*52);g.fillText(v[1],540,y+86+i*52);});g.fillStyle='#858b96';g.font='20px Arial';g.fillText('Este renglón tenue permite revisar la conservación de trazos.',105,1150);g.save();g.translate(768,1230);g.rotate(-.14);g.strokeStyle='#a94f4f';g.lineWidth=3;g.strokeRect(-102,-32,204,63);g.fillStyle='#a94f4f';g.font='bold 19px Arial';g.fillText('MUESTRA SINTÉTICA',-94,7);g.restore();g.fillStyle='#7c8794';g.font='17px Arial';g.fillText('Material de demostración · No corresponde a un documento real',105,1300);
+  const im=g.getImageData(0,0,c.width,c.height),d=im.data;for(let yy=0;yy<c.height;yy++)for(let x=0;x<c.width;x++){const i=(yy*c.width+x)*4;const light=.58+.35*x/c.width+.07*yy/c.height;const glare=24*Math.exp(-((x-710)**2/(240**2)+(yy-450)**2/(330**2)));const band=2.2*Math.sin(yy*2.2+x*.035),color=2.6*Math.sin(x*2.1+yy*.04);d[i]=Math.min(255,d[i]*light+glare+band+color);d[i+1]=Math.min(255,d[i+1]*light+glare+band);d[i+2]=Math.min(255,d[i+2]*light+glare+band-color);}g.putImageData(im,0,0);return c;
+ }
+ async function loadDemo(){if(state.locked)return;const token=++state.loadToken;state.locked=true;clearError();busy('Preparando muestra…','Documento sintético con luz desigual y trama fina.');updateControls();await new Promise(r=>setTimeout(r,25));if(token!==state.loadToken)return;try{state.source=makeDemo();state.base=state.source;state.sourceSize={width:1000,height:1400};state.filename='Muestra_LumaScan';state.demo=true;state.decodedReduction=false;state.geometryChanged=false;state.settings=null;state.profile='auto';state.manual=false;state.view='after';refreshPreview();await renderPreview(true);}finally{if(token===state.loadToken){state.locked=false;stopBusy();updateControls();}}}
+ async function rotate(turns){if(!state.base||state.locked)return;invalidate();const source=state.base;const c=canvas(source.height,source.width),g=ctx(c);g.translate(c.width/2,c.height/2);g.rotate(turns*Math.PI/2);g.drawImage(source,-source.width/2,-source.height/2);state.base=c;state.geometryChanged=true;refreshPreview();updateControls();await renderPreview(!state.manual);}
+ async function restoreFrame(){if(!state.source||state.locked)return;invalidate();state.base=state.source;state.geometryChanged=false;refreshPreview();await renderPreview(!state.manual);}
+ const crop={points:[],canvas:null,drag:null,applying:false};
+ function cropPoints(){return crop.points.map(p=>({x:p.x*(crop.canvas.width-1),y:p.y*(crop.canvas.height-1)}));}
+ function cropSize(){if(!crop.canvas)return;const maxW=Math.min(738,innerWidth-65),maxH=Math.max(160,innerHeight*.56);const k=Math.min(maxW/crop.canvas.width,maxH/crop.canvas.height,1);$('cropBoard').style.width=Math.round(crop.canvas.width*k)+'px';$('cropBoard').style.height=Math.round(crop.canvas.height*k)+'px';}
+ function drawCrop(){if(!crop.canvas||!$('cropDialog').open||$('cropBoard').getBoundingClientRect().width<=0)return;const w=crop.canvas.width,h=crop.canvas.height,points=cropPoints();$('cropPolygon').setAttribute('points',points.map(p=>`${p.x},${p.y}`).join(' '));$('cropShade').setAttribute('d',`M0 0H${w}V${h}H0Z M${points.map(p=>`${p.x} ${p.y}`).join(' L')}Z`);const r=Math.max(12,w/$('cropBoard').getBoundingClientRect().width*13);
+  points.forEach((p,i)=>{const handle=$('corner'+i);handle.setAttribute('cx',p.x);handle.setAttribute('cy',p.y);handle.setAttribute('r',r);handle.setAttribute('aria-label',`Esquina ${i+1}, ${['superior izquierda','superior derecha','inferior derecha','inferior izquierda'][i]}. Flechas para mover.`);const label=$('cornerText'+i);label.setAttribute('x',p.x+r*1.1);label.setAttribute('y',p.y-r*.7);label.setAttribute('font-size',r*.9);});
+  const check=ScanGeometry.validateQuad(points,w,h);$('applyCrop').disabled=!check.valid||crop.applying;if(!check.valid){$('cropInfo').textContent=check.reason+' Separa los puntos y conserva el orden de las esquinas.';$('cropInfo').style.color='#a2433e';}else $('cropInfo').style.color='';
+ }
+ function openCrop(){if(!state.base||state.locked||state.processing||state.resultRevision!==state.revision)return;crop.canvas=scaledCanvas(state.base,PREVIEW_PIXELS,1600);const c=$('cropCanvas');c.width=crop.canvas.width;c.height=crop.canvas.height;ctx(c).drawImage(crop.canvas,0,0);crop.points=[{x:.025,y:.025},{x:.975,y:.025},{x:.975,y:.975},{x:.025,y:.975}];crop.applying=false;crop.drag=null;$('cropSvg').setAttribute('viewBox',`0 0 ${c.width} ${c.height}`);$('cropHandles').replaceChildren();
+  for(let i=0;i<4;i++){const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.id='corner'+i;circle.setAttribute('tabindex','0');circle.setAttribute('role','button');circle.dataset.corner=String(i);circle.setAttribute('vector-effect','non-scaling-stroke');$('cropHandles').append(circle);const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.id='cornerText'+i;text.setAttribute('aria-hidden','true');text.textContent=String(i+1);$('cropHandles').append(text);}
+  $('cropInfo').textContent='Revisa que no queden letras ni sellos fuera. Puedes mover los puntos con el dedo o con las flechas del teclado.';$('suggestCrop').disabled=false;$('cropClose').disabled=false;$('cropCancel').disabled=false;$('cropDialog').showModal();cropSize();drawCrop();
+ }
+ function closeCrop(){if(crop.applying)return;crop.drag=null;$('cropDialog').close();}
+ async function suggestCrop(){if(!crop.canvas||crop.applying)return;$('suggestCrop').disabled=true;$('cropInfo').textContent='Buscando una zona clara con bordes…';try{const p=payloadFor(crop.canvas),r=await client.run('suggest',p);if(!$('cropDialog').open)return;if(r.confidence>=.72){crop.points=r.points.map(v=>({x:v.x/(crop.canvas.width-1),y:v.y/(crop.canvas.height-1)}));drawCrop();$('cropInfo').textContent='Se encontró una zona clara. Comprueba las cuatro esquinas: puede ser una ventana o parte de la pantalla.';}else $('cropInfo').textContent='No se encontró un borde fiable. Ajusta las cuatro esquinas manualmente para conservar todo el documento.';}catch(e){if(e.name!=='AbortError')$('cropInfo').textContent='No se pudieron sugerir bordes. Puedes mover las esquinas manualmente.';}finally{$('suggestCrop').disabled=false;}}
+ async function applyCrop(){if(!state.base||crop.applying)return;const points=crop.points.map(p=>({x:p.x*(state.base.width-1),y:p.y*(state.base.height-1)}));const check=ScanGeometry.validateQuad(points,state.base.width,state.base.height);if(!check.valid){$('cropInfo').textContent=check.reason;return;}crop.applying=true;state.locked=true;const rev=invalidate();$('cropInfo').textContent='Corrigiendo perspectiva…';$('applyCrop').disabled=true;$('suggestCrop').disabled=true;$('cropCancel').disabled=true;$('cropClose').disabled=true;busy('Corrigiendo perspectiva…','Conservando la foto de origen para restaurarla.');try{const r=await client.run('warp',payloadFor(state.base,{points,maxPixels:workingLimit()}));if(rev!==state.revision)return;const c=canvas(r.width,r.height);paintData(c,r.data,r.width,r.height);state.base=c;state.geometryChanged=true;crop.applying=false;$('cropDialog').close();refreshPreview();await renderPreview(!state.manual);toast('Encuadre aplicado. Revisa el texto y los bordes.');}catch(e){if(e.name!=='AbortError'){$('cropInfo').textContent='No se pudo aplicar el recorte: '+e.message;error('No se pudo aplicar el recorte. La foto anterior se conserva.');}}finally{crop.applying=false;state.locked=false;$('suggestCrop').disabled=false;$('cropCancel').disabled=false;$('cropClose').disabled=false;drawCrop();stopBusy();updateControls();}}
+ function moveCrop(event){if(crop.drag===null||crop.applying)return;const rect=$('cropSvg').getBoundingClientRect();crop.points[crop.drag]={x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))};$('cropInfo').textContent='Comprueba que todas las letras queden dentro del recorte.';drawCrop();}
+ $('cropSvg').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-corner]');if(!h||crop.applying)return;e.preventDefault();crop.drag=Number(h.dataset.corner);h.focus();$('cropSvg').setPointerCapture(e.pointerId);moveCrop(e);});
+ $('cropSvg').addEventListener('pointermove',moveCrop);$('cropSvg').addEventListener('pointerup',()=>crop.drag=null);$('cropSvg').addEventListener('pointercancel',()=>crop.drag=null);
+ $('cropSvg').addEventListener('keydown',e=>{const i=e.target.dataset.corner;if(i===undefined||crop.applying||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const p=crop.points[Number(i)],step=e.shiftKey?.02:.004;p.x=Math.min(1,Math.max(0,p.x+(e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0)));p.y=Math.min(1,Math.max(0,p.y+(e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0)));$('cropInfo').textContent='Esquina ajustada. Comprueba que todo el documento quede dentro.';drawCrop();});
+ $('cropDialog').addEventListener('cancel',e=>{if(crop.applying)e.preventDefault();});
+ function blobFromCanvas(c,type,quality){return new Promise((resolve,reject)=>{try{c.toBlob(b=>{if(!b)return reject(new Error('El navegador no pudo crear el archivo. Prueba con JPG o con una imagen más pequeña.'));if(type==='image/jpeg'&&b.type!=='image/jpeg')return reject(new Error('Este navegador no admite codificación JPG. Descarga el documento en PNG.'));resolve(b);},type,quality);}catch(e){reject(e);}});}
+ async function makePdf(jpeg,w,h,paper){const bytes=new Uint8Array(await jpeg.arrayBuffer());let pageW,pageH;if(paper==='image'){pageW=w*72/150;pageH=h*72/150;}else{[pageW,pageH]=paper==='letter'?[612,792]:[595.276,841.89];if(w>h)[pageW,pageH]=[pageH,pageW];}const margin=paper==='image'?0:24;const scale=Math.min((pageW-2*margin)/w,(pageH-2*margin)/h),dw=w*scale,dh=h*scale,x=(pageW-dw)/2,y=(pageH-dh)/2;const enc=new TextEncoder(),chunks=[],offsets=[0];let length=0;const put=s=>{const a=typeof s==='string'?enc.encode(s):s;chunks.push(a);length+=a.length;};const num=n=>Number(n.toFixed(3));const obj=(id,content)=>{offsets[id]=length;put(`${id} 0 obj\n${content}\nendobj\n`);};put('%PDF-1.4\n%LumaScan offline\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num(pageW)} ${num(pageH)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);offsets[4]=length;put(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);put(bytes);put('\nendstream\nendobj\n');const content=`q\n${num(dw)} 0 0 ${num(dh)} ${num(x)} ${num(y)} cm\n/Im0 Do\nQ\n`;obj(5,`<< /Length ${enc.encode(content).length} >>\nstream\n${content}endstream`);obj(6,'<< /Producer (LumaScan 2.0 Offline) /Title (Documento mejorado) >>');const xref=length;put('xref\n0 7\n0000000000 65535 f \n');for(let i=1;i<=6;i++)put(String(offsets[i]).padStart(10,'0')+' 00000 n \n');put(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);return new Blob(chunks,{type:'application/pdf'});}
+ const downloadURLs=new Set();
+ function download(file){const url=URL.createObjectURL(file);downloadURLs.add(url);const a=document.createElement('a');a.href=url;a.download=file.name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(url);downloadURLs.delete(url);},60000);}
+ function exportName(extension){let name=state.filename.replace(/\.[a-z0-9]{1,8}$/i,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]/g,'_').replace(/_+/g,'_').slice(0,70)||'documento';return `${name}_mejorado.${extension}`;}
+ async function exportDocument(){if(!state.base||state.locked||state.processing||state.resultRevision!==state.revision)return;state.locked=true;const rev=state.revision;clearError();busy('Preparando descarga…','Recalculando la mejora a la resolución de trabajo.');updateControls();let output=null;try{let base=state.base;const capped=base.width*base.height>workingLimit();if(capped)base=scaledCanvas(base,workingLimit());const r=await client.run('process',payloadFor(base,{settings:{...state.settings,profile:state.profile}}),(p,label)=>{if(rev===state.revision)busy('Preparando descarga…',label,p*.86);});if(rev!==state.revision)return;output=canvas(base.width,base.height);paintData(output,r.data,base.width,base.height);const format=$('exportFormat').value;busy('Creando archivo…',format==='pdf'?'Preparando una página PDF con la imagen.':'Codificando la imagen mejorada.',.91);let blob;if(format==='pdf'){const jpeg=await blobFromCanvas(output,'image/jpeg',.96);blob=await makePdf(jpeg,output.width,output.height,$('paperSize').value);}else blob=await blobFromCanvas(output,format==='png'?'image/png':'image/jpeg',.94);if(rev!==state.revision)return;const extension=format==='jpeg'?'jpg':format;const file=new File([blob],exportName(extension),{type:blob.type});state.lastFile=file;state.exported=true;download(file);$('exportState').textContent=`Archivo preparado · ${(file.size/1024/1024).toFixed(2)} MB · ${output.width} × ${output.height} px`;$('exportState').hidden=false;try{$('shareBtn').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));}catch(e){$('shareBtn').hidden=true;}setStatus('Descarga solicitada · revisa tus archivos',true);toast(capped?'Descarga preparada a resolución reducida en este navegador.':'Descarga preparada. Revisa la carpeta de descargas.');}catch(e){if(e.name!=='AbortError'&&rev===state.revision)error('No se pudo preparar la descarga. '+e.message);}finally{if(output){output.width=1;output.height=1;}if(rev===state.revision){state.locked=false;stopBusy();updateControls();}}}
+ function cancelActive(){const wasLocked=state.locked;state.loadToken++;clearTimeout(renderTimer);client.abort();state.revision++;state.processing=false;state.locked=false;stopBusy();if(state.lastSuccess&&state.lastSuccess.base===state.base){state.settings={...state.lastSuccess.settings};state.profile=state.lastSuccess.profile;state.manual=state.lastSuccess.manual;state.resultRevision=state.revision;setStatus('Cancelado · se conserva la última mejora',true);}else{state.resultRevision=-1;setStatus(state.base?'Cancelado · pulsa un perfil para reintentar':'Operación cancelada');}updateControls();if(wasLocked)toast('Operación cancelada.');}
+ // Events. All imported names are written using textContent, never HTML.
+ qsa('[data-open-upload]').forEach(b=>b.addEventListener('click',()=>$('fileInput').click()));$('cameraBtn').addEventListener('click',()=>$('cameraInput').click());
+ for(const id of ['fileInput','cameraInput'])$(id).addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';loadFile(file);});
+ $('demoBtn').addEventListener('click',loadDemo);$('closeError').addEventListener('click',clearError);
+ qsa('[data-profile]').forEach(b=>b.addEventListener('click',()=>{if(state.locked)return;state.profile=b.dataset.profile;state.manual=false;updateControls();if(state.base)renderPreview(true);}));
+ PARAMS.forEach(k=>$(k).addEventListener('input',()=>{if(!state.settings||state.locked)return;state.settings[k]=Number($(k).value);state.manual=true;invalidate();updateControls();setStatus('Aplicando ajuste…');renderTimer=setTimeout(()=>renderPreview(false),170);}));
+ $('autoReset').addEventListener('click',()=>{state.manual=false;renderPreview(true);});
+ qsa('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('compareRange').addEventListener('input',()=>setView('split'));
+ $('rotateLeft').addEventListener('click',()=>rotate(-1));$('rotateRight').addEventListener('click',()=>rotate(1));$('restoreFrame').addEventListener('click',restoreFrame);$('cropBtn').addEventListener('click',openCrop);$('cropClose').addEventListener('click',closeCrop);$('cropCancel').addEventListener('click',closeCrop);$('suggestCrop').addEventListener('click',suggestCrop);$('applyCrop').addEventListener('click',applyCrop);
+ $('zoomFit').addEventListener('click',()=>{state.zoom=0;fitCanvas();});$('zoomReal').addEventListener('click',()=>{state.zoom=1;fitCanvas();});
+ function zoomBy(factor){if(!state.preview)return;const scale=$('imageWrap').clientWidth/state.preview.width;state.zoom=Math.max(.1,Math.min(4,scale*factor));fitCanvas();}
+ $('zoomIn').addEventListener('click',()=>zoomBy(1.25));$('zoomOut').addEventListener('click',()=>zoomBy(.8));
+ $('exportBtn').addEventListener('click',exportDocument);$('exportFormat').addEventListener('change',()=>{$('paperField').hidden=$('exportFormat').value!=='pdf';state.lastFile=null;$('shareBtn').hidden=true;$('exportState').hidden=true;updateControls();});$('paperSize').addEventListener('change',()=>{state.lastFile=null;$('shareBtn').hidden=true;$('exportState').hidden=true;});
+ $('shareBtn').addEventListener('click',async()=>{if(!state.lastFile||!navigator.share)return;try{await navigator.share({files:[state.lastFile],title:'Documento mejorado'});}catch(e){if(e.name!=='AbortError')toast('No se pudo compartir. Puedes adjuntar el archivo desde Descargas.',true);}});
+ $('cancelBtn').addEventListener('click',cancelActive);$('helpBtn').addEventListener('click',()=>$('helpDialog').showModal());$('helpClose').addEventListener('click',()=>$('helpDialog').close());$('helpDone').addEventListener('click',()=>$('helpDialog').close());
+ window.addEventListener('resize',()=>{fitCanvas();if($('cropDialog').open){cropSize();drawCrop();}});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCanvas).observe($('canvasScroll'));
+ document.addEventListener('paste',e=>{if(state.locked||$('cropDialog').open||$('helpDialog').open)return;const item=Array.from(e.clipboardData?.items||[]).find(x=>x.kind==='file'&&x.type.startsWith('image/'));if(item){const file=item.getAsFile();if(file){e.preventDefault();loadFile(file);}}});
+ document.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files'))e.preventDefault();});
+ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)e.preventDefault();});
+ $('stage').addEventListener('dragenter',e=>{if(state.locked)return;e.preventDefault();dragDepth++;$('stage').classList.add('dragover');});$('stage').addEventListener('dragleave',()=>{dragDepth--;if(dragDepth<=0){dragDepth=0;$('stage').classList.remove('dragover');}});$('stage').addEventListener('drop',e=>{e.preventDefault();dragDepth=0;$('stage').classList.remove('dragover');if(state.locked)return;const files=Array.from(e.dataTransfer?.files||[]);if(files.length){loadFile(files[0]);if(files.length>1)toast('Se cargará la primera imagen. La app trabaja una foto a la vez.');}});
+ window.addEventListener('pagehide',e=>{if(e.persisted)return;client.close();downloadURLs.forEach(u=>URL.revokeObjectURL(u));});
+ updateControls();
+})();
+</script>
+</body></html>

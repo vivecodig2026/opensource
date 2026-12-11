@@ -92,7 +92,7 @@ html[data-theme=dark] .workbench,html[data-theme=dark] .custom-card{background:#
 </aside>
 </div></section>
 <div class="model-strip" aria-label="Cómo se sostiene el proyecto"><div class="model-item"><span data-icon="download"></span><div><strong>Las apps son gratuitas</strong><small>Úsalas sin pagar una suscripción.</small></div></div><div class="model-item"><span data-icon="settings"></span><div><strong>El trabajo a medida se cotiza</strong><small>Financia desarrollo y herramientas de IA.</small></div></div><div class="model-item"><span data-icon="heart"></span><div><strong>Tu aporte es voluntario</strong><small>Ayuda a cubrir las suscripciones de IA.</small></div></div></div>
-<section id="catalogo" aria-labelledby="catalogTitle"><div class="section-head"><div><div class="eyebrow">Hechas para usarse</div><h2 id="catalogTitle">Encuentra tu próxima herramienta.</h2><p>Aplicaciones con recursos principales integrados. Descarga el HTML completo y úsalo sin conexión.</p></div><span class="count-pill" id="catalogCount">32 proyectos</span></div>
+<section id="catalogo" aria-labelledby="catalogTitle"><div class="section-head"><div><div class="eyebrow">Hechas para usarse</div><h2 id="catalogTitle">Encuentra tu próxima herramienta.</h2><p>Aplicaciones con recursos principales integrados. Descarga el HTML completo y úsalo sin conexión.</p></div><span class="count-pill" id="catalogCount">34 proyectos</span></div>
 <div class="model-strip" aria-label="OmniWord para Windows" style="margin:0 0 20px"><div class="model-item" style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px"><span data-icon="document"></span><div style="flex:1;min-width:220px"><strong>OmniWord Desktop PRO 3.0 · Windows</strong><small>Editor de documentos gratuito, 64 bits, sin suscripción. Descarga el archivo EXE (9,4 MB). Versión preliminar.</small></div><a class="btn primary" href="descargar-omniword-windows.html">Descargar EXE <span data-icon="download"></span></a></div></div>
 <div class="catalog-tools"><div class="searchbox"><label for="search" class="sr-only">Buscar aplicaciones</label><span data-icon="search"></span><input id="search" type="search" placeholder="Busca una app o lo que necesitas hacer…" autocomplete="off" maxlength="120"></div><label class="sort" for="sort">Ordenar por <select id="sort"><option value="recommended">Recomendadas</option><option value="name">Nombre</option><option value="downloads" selected>Más descargadas</option><option value="size">Menor tamaño</option></select></label></div>
 <div class="filters"><div class="chips" role="group" aria-label="Categorías"><button class="chip" data-category="all" aria-pressed="true">Todas</button><button class="chip" data-category="educacion" aria-pressed="false">Educación</button><button class="chip" data-category="productividad" aria-pressed="false">Productividad</button><button class="chip" data-category="creatividad" aria-pressed="false">Creatividad</button></div><span class="offline-filter">Todas funcionan sin conexión</span></div>
@@ -1200,6 +1200,38 @@ html[data-theme=dark] .workbench,html[data-theme=dark] .custom-card{background:#
       "ink": "#146858",
       "size": 135190,
       "publishedAt": "2026-11-02T22:41:40Z"
+    },
+    {
+      "id": "lumascan",
+      "name": "LumaScan 2.0",
+      "file": "LumaScan_Offline.html",
+      "category": "productividad",
+      "categoryLabel": "Productividad",
+      "icon": "document",
+      "description": "Mejora fotos de documentos con iluminación equilibrada, suavizado moderado de la trama de pantalla y corrección de perspectiva, sin subir las imágenes.",
+      "tags": [
+        "documentos",
+        "escáner",
+        "fotos",
+        "pantalla",
+        "iluminación",
+        "perspectiva",
+        "png",
+        "pdf"
+      ],
+      "features": [
+        "Mejora automática al cargar y comparación antes y después.",
+        "Recorte con cuatro esquinas, giro y restauración del encuadre.",
+        "Exportación local a PNG, JPG o PDF de imagen, sin OCR."
+      ],
+      "requirements": "Procesa una fotografía a la vez. Cámara, descarga y compartir dependen del navegador. No reconstruye letras perdidas; revisa texto, firmas y sellos antes de guardar.",
+      "offline": true,
+      "rank": 36,
+      "tone": "#edf2ff",
+      "ink": "#345de3",
+      "size": 105697,
+      "sha256": "bbab196efe72027a790a04e62305d336747cc44a805c6c5f75efd597a268acc3",
+      "publishedAt": "2026-12-11T20:29:20Z"
     }
   ],
   "statsSnapshot": {
@@ -1742,7 +1774,7 @@ const APPS=CONFIG.apps,byId=new Map(APPS.map(a=>[a.id,a])),byFile=new Map(APPS.m
 const API=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}`;
 const REPO=`https://github.com/${CONFIG.owner}/${CONFIG.repo}`;
 const RAW=`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/`;
-const cacheKey=`vcl:${CONFIG.owner}:${CONFIG.repo}:downloads:v3`,catalogKey=`vcl:${CONFIG.owner}:${CONFIG.repo}:catalog:v17`;
+const cacheKey=`vcl:${CONFIG.owner}:${CONFIG.repo}:downloads:v3`,catalogKey=`vcl:${CONFIG.owner}:${CONFIG.repo}:catalog:v18`;
 const stats=new Map(),health=new Map(APPS.map(a=>[a.id,{available:a.available!==false,size:a.size,reason:a.unavailableReason||""}]));
 const MAX_FILE=60*1024*1024,CACHE_TTL=15*60*1000;
 let category='all',statsState='loading',statsTime=0,statsComplete=true,statsBusy=null,lastAttempt=0,toastTimer=null,detailApp=null,modalOpener=null;
